@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Jak usunąć konto w aplikacji LearnCode i jakie dane są usuwane.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>LearnCode — usuwanie konta</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 40px 20px;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      color: #f4f7ff;
+      background:
+        radial-gradient(ellipse at 18% 12%, rgba(66, 117, 255, .18), transparent 38%),
+        #0b1020;
+    }
+    main {
+      width: min(100%, 720px);
+      margin: 0 auto;
+      padding: 34px 30px 30px;
+      border: 1px solid rgba(164, 190, 245, .16);
+      border-radius: 24px;
+      background: rgba(19, 29, 51, .85);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .35);
+    }
+    .brand { font-size: 18px; font-weight: 750; letter-spacing: -.4px; margin-bottom: 26px; color: #9bcaff; }
+    h1 { font-size: 28px; line-height: 1.2; margin: 0 0 12px; }
+    h2 { font-size: 19px; margin: 30px 0 10px; }
+    p, li { color: #d5dcf0; }
+    ol li, ul li { margin-bottom: 8px; }
+    .note {
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(45, 204, 165, .35);
+      background: rgba(45, 204, 165, .08);
+    }
+    .warn {
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 180, 80, .35);
+      background: rgba(255, 180, 80, .08);
+    }
+    code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; color: #9bcaff; }
+    a { color: #9bcaff; }
+    footer { margin-top: 34px; font-size: 13px; color: #8f9bbd; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand">LearnCode</div>
+    <h1>Usuwanie konta</h1>
+    <p>Na tej stronie opisujemy, jak usunąć konto w aplikacji LearnCode, jakie dane są usuwane i jak długo mogą być
+      przechowywane logi.</p>
+
+    <h2>Jak usunąć konto w aplikacji</h2>
+    <ol>
+      <li>Zaloguj się do aplikacji LearnCode.</li>
+      <li>Otwórz <strong>Ustawienia</strong>.</li>
+      <li>Wybierz <strong>Usuń konto</strong> i potwierdź wybór.</li>
+    </ol>
+    <p class="note">Po potwierdzeniu konto jest od razu zablokowane: nie możesz się już zalogować, a Twój profil przestaje być
+      widoczny w rankingu. Dane zostaną usunięte zgodnie z zasadami poniżej.</p>
+
+    <h2>Jakie dane są usuwane</h2>
+    <ul>
+      <li>Konto logowania (adres e-mail i dane logowania) oraz profil: pseudonim, awatar i ustawienia.</li>
+      <li>Postęp w nauce, wyniki quizów, seria nauki, saldo klejnotów, osiągnięcia i pozycje w rankingu.</li>
+      <li>Tokeny powiadomień push zarejestrowane na urządzeniach (są usuwane od razu po zgłoszeniu).</li>
+    </ul>
+
+    <h2>Jak długo przechowujemy logi</h2>
+    <p>Wpis o zgłoszeniu usunięcia i wpisy dziennika administracyjnego dotyczące konta mogą być przechowywane <strong>najdłużej
+      30 dni</strong> od zgłoszenia. Po tym czasie są trwale usuwane razem z kontem. Logi służą wyłącznie do
+      bezpieczeństwa i rozliczenia zdarzeń na koncie; nie są wykorzystywane do celów marketingowych.</p>
+
+    <h2>Nie masz już dostępu do aplikacji?</h2>
+    <p class="warn">Jeśli nie możesz się zalogować, napisz na adres <strong>[UZUPEŁNIJ ADRES KONTAKTOWY]</strong> z adresu
+      e-mail przypisanego do konta. Potwierdzimy tożsamość i uruchomimy usunięcie konta.</p>
+
+    <h2>Dane osobowe</h2>
+    <p>Administratorem danych jest twórca aplikacji LearnCode. W sprawach dotyczących danych osobowych możesz skontaktować się
+      z nami pod adresem podanym powyżej.</p>
+
+    <footer>
+      <a href="../">Strona główna LearnCode</a>
+    </footer>
+  </main>
+</body>
+</html>
