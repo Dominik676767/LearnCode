@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="LearnCode privacy policy: what data we process, why, and what your rights are.">
+<meta name="robots" content="index, follow">
+<title>LearnCode Privacy Policy</title>
+<style>
+:root {
+  --bg: #f4f6fa;
+  --surface: #ffffff;
+  --surface-alt: #eef2f8;
+  --ink: #142033;
+  --ink-2: #3c4a60;
+  --ink-3: #66748a;
+  --line: #dbe2ec;
+  --primary: #2b5ea7;
+  --primary-ink: #ffffff;
+  --primary-tint: #e6eefa;
+  --accent: #e3b04b;
+  --accent-tint: #fbf1dc;
+  --accent-ink: #5b4004;
+  --verify-tint: #e9e6fb;
+  --verify-ink: #3b2f86;
+  --radius: 16px;
+  --shadow: 0 1px 2px rgba(20, 32, 51, .06), 0 6px 24px rgba(20, 32, 51, .06);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1726;
+    --surface: #152238;
+    --surface-alt: #1b2b45;
+    --ink: #eef3fb;
+    --ink-2: #c3cede;
+    --ink-3: #93a2b8;
+    --line: #26385a;
+    --primary: #8db4f0;
+    --primary-ink: #0e1726;
+    --primary-tint: #1d3253;
+    --accent: #e3b04b;
+    --accent-tint: #3a2f17;
+    --accent-ink: #f6dca4;
+    --verify-tint: #2a2550;
+    --verify-ink: #d6cffd;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 8px 28px rgba(0, 0, 0, .25);
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+a { color: var(--primary); }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.skip-link {
+  position: absolute; left: 1rem; top: -4rem; z-index: 10;
+  background: var(--primary); color: var(--primary-ink); padding: .6rem 1rem; border-radius: 10px; font-weight: 600;
+}
+.skip-link:focus { top: 1rem; }
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.site-header .inner {
+  max-width: 78rem; margin: 0 auto; padding: .85rem 1.25rem;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem;
+}
+.brand { display: flex; align-items: center; gap: .7rem; font-weight: 700; font-size: 1.15rem; color: var(--ink); text-decoration: none; }
+.brand-mark {
+  display: block; width: 2.25rem; height: 2.25rem; border-radius: 10px; object-fit: cover;
+}
+.langs ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .35rem; }
+.langs a {
+  display: inline-block; padding: .3rem .7rem; border-radius: 999px; border: 1px solid var(--line);
+  color: var(--ink-2); text-decoration: none; font-size: .875rem;
+}
+.langs a:hover { border-color: var(--primary); color: var(--primary); }
+.langs a[aria-current="page"] { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); font-weight: 600; }
+.layout { max-width: 78rem; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+.toc {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+  margin-bottom: 1.5rem;
+}
+.toc details { padding: .4rem 1rem .8rem; }
+.toc summary { cursor: pointer; font-weight: 700; padding: .45rem 0; list-style-position: inside; }
+.toc ol { margin: .3rem 0 0; padding-left: 0; list-style: none; font-size: .925rem; }
+.toc li { margin: 0; }
+.toc li a {
+  display: block; padding: .32rem .6rem; border-radius: 8px; color: var(--ink-2); text-decoration: none; line-height: 1.4;
+}
+.toc li a:hover { background: var(--primary-tint); color: var(--primary); }
+main { min-width: 0; }
+article {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 1.5rem 1.25rem 2rem;
+}
+h1 { font-size: clamp(1.6rem, 4.5vw, 2.3rem); line-height: 1.2; margin: .2rem 0 1rem; letter-spacing: -.01em; }
+h2 {
+  font-size: clamp(1.2rem, 3.2vw, 1.45rem); line-height: 1.3; margin: 0 0 .75rem; padding-top: 1.75rem;
+  border-top: 1px solid var(--line);
+}
+h3 { font-size: 1.08rem; line-height: 1.35; margin: 1.5rem 0 .5rem; color: var(--ink); }
+section { scroll-margin-top: 1rem; }
+h2, h3 { scroll-margin-top: 1rem; position: relative; }
+.anchor {
+  position: absolute; left: -1.1rem; width: 1rem; color: var(--ink-3); text-decoration: none; opacity: 0; font-weight: 400;
+}
+h2:hover .anchor, h3:hover .anchor { opacity: 1; }
+section:first-of-type h2 { border-top: 0; }
+p, ul, ol { margin: 0 0 .9rem; }
+ul, ol { padding-left: 1.35rem; }
+li { margin: .3rem 0; }
+li::marker { color: var(--ink-3); }
+strong { font-weight: 600; }
+.back { margin: 1rem 0 0; font-size: .85rem; }
+.back a { color: var(--ink-3); text-decoration: none; }
+.back a:hover { color: var(--primary); text-decoration: underline; }
+.table-wrap {
+  overflow-x: auto; margin: 0 0 1.1rem; border: 1px solid var(--line); border-radius: 12px;
+  -webkit-overflow-scrolling: touch;
+}
+table { border-collapse: collapse; width: 100%; min-width: 34rem; font-size: .925rem; }
+th, td { text-align: left; vertical-align: top; padding: .65rem .8rem; border-bottom: 1px solid var(--line); }
+th { background: var(--surface-alt); font-weight: 600; color: var(--ink); }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 500; color: var(--ink); }
+mark { border-radius: 6px; padding: .05rem .35rem; font-weight: 600; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+mark.todo { background: var(--accent-tint); color: var(--accent-ink); outline: 1px dashed var(--accent); }
+mark.verify { background: var(--verify-tint); color: var(--verify-ink); outline: 1px dotted var(--verify-ink); }
+.admin-note {
+  margin: 0 0 1.5rem; padding: 1rem 1.1rem .3rem; border-radius: 12px;
+  background: var(--accent-tint); color: var(--accent-ink); border: 1px solid var(--accent); border-left-width: 6px;
+}
+.admin-note p { margin-bottom: .7rem; }
+.admin-note mark { outline: 0; }
+footer { max-width: 78rem; margin: 0 auto; padding: 0 1.25rem 2.5rem; color: var(--ink-3); font-size: .85rem; }
+@media (max-width: 40rem) {
+  /* Telefon: każdy wiersz tabeli jako karta z etykietami kolumn (bez przewijania w bok). */
+  .table-wrap { overflow: visible; border: 0; border-radius: 0; }
+  table { min-width: 0; font-size: .95rem; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  table, tbody, tr, td { display: block; width: 100%; }
+  tr { border: 1px solid var(--line); border-radius: 12px; margin: 0 0 .75rem; padding: .35rem .2rem; background: var(--surface); }
+  td { border: 0; padding: .35rem .7rem; }
+  td::before {
+    content: attr(data-label); display: block; font-size: .75rem; font-weight: 600; letter-spacing: .02em;
+    text-transform: uppercase; color: var(--ink-3); margin-bottom: .1rem;
+  }
+  td:first-child { font-size: 1rem; }
+}
+@media (min-width: 48rem) {
+  body { font-size: 1.0625rem; }
+  article { padding: 2.25rem 2.75rem 2.75rem; }
+}
+@media (min-width: 70rem) {
+  .layout { display: grid; grid-template-columns: 17.5rem minmax(0, 1fr); gap: 2rem; align-items: start; }
+  .toc { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; margin: 0; }
+}
+@media print {
+  :root { --bg: #fff; --surface: #fff; --shadow: none; }
+  .skip-link, .langs, .toc, .back, .anchor { display: none !important; }
+  .layout { display: block; padding: 0; }
+  article { border: 0; padding: 0; }
+  a { color: inherit; }
+  .table-wrap { overflow: visible; border: 0; }
+  table { min-width: 0; }
+  h2 { break-after: avoid; }
+  tr, li { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="#content"><img class="brand-mark" src="../assets/learncode-icon.png" alt="">LearnCode</a>
+    <nav class="langs" aria-label="Language versions">
+      <ul>
+<li><a href="../PL/privacy_policy.html" hreflang="pl" lang="pl">Polski</a></li>
+<li><a href="../EN/privacy_policy.html" hreflang="en" lang="en" aria-current="page">English</a></li>
+<li><a href="../DE/privacy_policy.html" hreflang="de" lang="de">Deutsch</a></li>
+<li><a href="../IT/privacy_policy.html" hreflang="it" lang="it">Italiano</a></li>
+<li><a href="../FR/privacy_policy.html" hreflang="fr" lang="fr">Français</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<div class="layout">
+  <nav id="toc" class="toc" aria-labelledby="toc-title">
+    <details open>
+      <summary id="toc-title">Table of contents</summary>
+      <ol>
+<li><a href="#s1">1. Data controller</a></li>
+<li><a href="#s2">2. Key information at a glance</a></li>
+<li><a href="#s3">3. What data we process</a></li>
+<li><a href="#s4">4. Purposes and legal bases of processing</a></li>
+<li><a href="#s5">5. Account and sign-in</a></li>
+<li><a href="#s6">6. Learning, progress and gamification</a></li>
+<li><a href="#s7">7. Public profile, leaderboard and following</a></li>
+<li><a href="#s8">8. AI features: AI Tutor, AI Progress Analyzer and AI Quiz Generator</a></li>
+<li><a href="#s9">9. Running code (OnlineCompiler)</a></li>
+<li><a href="#s10">10. Content translation (Cloudflare Workers AI)</a></li>
+<li><a href="#s11">11. Notifications</a></li>
+<li><a href="#s12">12. Payments and subscriptions (Google Play)</a></li>
+<li><a href="#s13">13. Advertising (Google AdMob)</a></li>
+<li><a href="#s14">14. Feedback, bug reports and diagnostics</a></li>
+<li><a href="#s15">15. Data stored on your device</a></li>
+<li><a href="#s16">16. Cookies and similar technologies</a></li>
+<li><a href="#s17">17. Recipients of data and processors</a></li>
+<li><a href="#s18">18. Transfers of data outside the European Economic Area</a></li>
+<li><a href="#s19">19. How long we keep data</a></li>
+<li><a href="#s20">20. Your rights</a></li>
+<li><a href="#s21">21. Deleting your account and data</a></li>
+<li><a href="#s22">22. Data security</a></li>
+<li><a href="#s23">23. Children and minimum age</a></li>
+<li><a href="#s24">24. Automated decision-making and profiling</a></li>
+<li><a href="#s25">25. Changes to this privacy policy</a></li>
+<li><a href="#s26">26. Contact and complaints to the supervisory authority</a></li>
+      </ol>
+    </details>
+  </nav>
+  <script>
+    /* Na telefonie spis treści jest domyślnie zwinięty (bez JavaScriptu pozostaje rozwinięty). */
+    if (window.matchMedia && !window.matchMedia("(min-width: 70rem)").matches) {
+      document.querySelector("#toc details").removeAttribute("open");
+    }
+  </script>
+  <main id="content" tabindex="-1">
+    <article>
+      <h1>LearnCode Privacy Policy</h1>
+<ul>
+<li><strong>Effective date:</strong> 12.12.2026</li>
+<li><strong>Last updated:</strong> 12.12.2026</li>
+<li><strong>Applies to:</strong> the LearnCode application (version 2.5.5 and later), in particular the Android version distributed on Google Play, and the auxiliary LearnCode web pages (the sign-in return page and the account deletion page).</li>
+</ul>
+<p>This privacy policy explains what personal data we process when you use LearnCode – an app for learning to program with lessons, quizzes, coding tasks and artificial intelligence features – for what purposes, on what legal basis, to whom we disclose it, how long we keep it and what rights you have. We apply Regulation (EU) 2016/679 of the European Parliament and of the Council (General Data Protection Regulation, GDPR).</p>
+<p>This policy is available in Polish, English, German, Italian and French. All versions contain the same information.</p>
+<section id="s1" aria-labelledby="h-s1">
+<h2 id="h-s1"><a class="anchor" href="#s1" aria-hidden="true">#</a>1. Data controller</h2>
+<p>The controller of your personal data is:</p>
+<ul>
+<li><strong>Controller:</strong> Sławomir Łazar</li>
+<li><strong>Developer name on Google Play:</strong> Eskerdij</li>
+<li><strong>E-mail for data protection matters:</strong> learncode.privacy@gmail.com</li>
+<li><strong>Phone:</strong> +48607910217</li>
+</ul>
+<p>You can contact us about your data at the e-mail address given above.</p>
+<p class="back"><a href="#toc">↑ Back to table of contents</a></p>
+</section>
+<section id="s2" aria-labelledby="h-s2">
+<h2 id="h-s2"><a class="anchor" href="#s2" aria-hidden="true">#</a>2. Key information at a glance</h2>
+<ul>
+<li>We process account data (your e-mail address or sign-in data from Google, GitHub or Discord), profile data and data about your learning in order to provide the service.</li>
+<li>In the leaderboard and on your public profile, other users see your display name, avatar and learning statistics – never your e-mail address. You can make your profile private and turn off the leaderboard.</li>
+<li>The AI features (AI Tutor, AI Progress Analyzer, AI Quiz Generator) send the content of your requests and the necessary learning context to OpenAI through our server. We do not send your e-mail address or display name.</li>
+<li>Code that you run is executed by the external OnlineCompiler service.</li>
+<li>Payments are handled by Google Play – we do not see your card details.</li>
+<li>In the free plan on Android, Google AdMob ads may be shown.</li>
+<li>You can delete your account in the app. We delete your account data no later than 30 days after the request.</li>
+<li>We do not sell your personal data.</li>
+</ul>
+<p class="back"><a href="#toc">↑ Back to table of contents</a></p>
+</section>
+<section id="s3" aria-labelledby="h-s3">
+<h2 id="h-s3"><a class="anchor" href="#s3" aria-hidden="true">#</a>3. What data we process</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Examples of data</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Category">Account data</td>
+<td data-label="Examples of data">e-mail address, account identifier, sign-in method (e-mail, Google, GitHub, Discord), linked sign-in methods, account creation date, language chosen at registration</td>
+<td data-label="Source">you, the sign-in provider</td>
+</tr>
+<tr>
+<td data-label="Category">Profile data</td>
+<td data-label="Examples of data">display name, chosen avatar and its colour, privacy settings, notification settings, follow relationships, month of joining, ranks (e.g. administrator, moderator, tester, PRO, PRO+)</td>
+<td data-label="Source">you, generated by the app</td>
+</tr>
+<tr>
+<td data-label="Category">Learning data</td>
+<td data-label="Examples of data">progress in lessons and courses, quiz answers (including open answers and solutions to coding tasks), results and attempt history, XP, level, gems and their history, daily learning streak and streak freezes, activity calendar, lesson sessions (start and end time), energy, daily challenges, achievements, rewards and leaderboard places, preferred programming language, current course, time zone of the device</td>
+<td data-label="Source">generated while you use the app</td>
+</tr>
+<tr>
+<td data-label="Category">AI feature data</td>
+<td data-label="Examples of data">messages to the AI Tutor and its replies, automatic conversation summaries, AI Progress Analyzer reports, topics, notes and quizzes generated by the AI Quiz Generator together with your answers and results, usage counters, technical call records (model, number of tokens, estimated cost, status, time)</td>
+<td data-label="Source">you, generated by the app and the AI provider</td>
+</tr>
+<tr>
+<td data-label="Category">Code and input data</td>
+<td data-label="Examples of data">source code and input data of programs you run, solutions to practical tasks and their results, run counters</td>
+<td data-label="Source">you</td>
+</tr>
+<tr>
+<td data-label="Category">Purchases</td>
+<td data-label="Examples of data">product identifier, plan, purchase token, order number, subscription status and dates, gem purchases, encoded account identifier passed to Google Play</td>
+<td data-label="Source">you, Google Play</td>
+</tr>
+<tr>
+<td data-label="Category">Notifications</td>
+<td data-label="Examples of data">Firebase Cloud Messaging token, random installation identifier, platform, language, app version, delivery status, notification queue (type, counter, leaderboard place)</td>
+<td data-label="Source">your device, generated by the app</td>
+</tr>
+<tr>
+<td data-label="Category">Feedback and reports</td>
+<td data-label="Examples of data">feedback text, title, description and steps of a bug report, category, severity, replies from the team, diagnostic data (app version, platform, operating system version, window size, library versions), optionally sanitised app logs</td>
+<td data-label="Source">you, your device</td>
+</tr>
+<tr>
+<td data-label="Category">Technical data</td>
+<td data-label="Examples of data">app version, platform and language sent with requests to the server, announcement read status, ad mode assigned to the account, entries in the team activity log concerning your account</td>
+<td data-label="Source">your device, generated by the app</td>
+</tr>
+<tr>
+<td data-label="Category">Advertising data (Android only, free plan)</td>
+<td data-label="Examples of data">advertising ID of the device, information about the device and interactions with ads – processed by Google AdMob</td>
+<td data-label="Source">your device</td>
+</tr>
+</tbody>
+</table></div>
+<p>The app does not ask for your full name, phone number, postal address, date of birth, GPS location, contacts, photos or recordings. Motion sensor (accelerometer) readings are used only to detect a shake on the device and are neither stored nor sent (section 14).</p>
+<p class="back"><a href="#toc">↑ Back to table of contents</a></p>
+</section>
+<section id="s4" aria-labelledby="h-s4">
+<h2 id="h-s4"><a class="anchor" href="#s4" aria-hidden="true">#</a>4. Purposes and legal bases of processing</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Purpose</th>
+<th>Legal basis (GDPR)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Purpose">Creating and maintaining your account, sign-in, synchronising progress between devices</td>
+<td data-label="Legal basis (GDPR)">Art. 6(1)(b) – performance of the contract for the provision of the service</td>
+</tr>
+<tr>
+<td data-label="Purpose">Lessons, quizzes, coding tasks, running code, challenges, streak, achievements, leaderboard, public profile and following</td>
+<td data-label="Legal basis (GDPR)">Art. 6(1)(b)</td>
+</tr>
+<tr>
+<td data-label="Purpose">AI features launched at your request (AI Tutor, AI Progress Analyzer, AI Quiz Generator)</td>
+<td data-label="Legal basis (GDPR)">Art. 6(1)(b)</td>
+</tr>
+<tr>
+<td data-label="Purpose">Handling payments, subscriptions and gems, verifying purchases with Google Play</td>
+<td data-label="Legal basis (GDPR)">Art. 6(1)(b); retention of settlement records – Art. 6(1)(c) (legal obligation)</td>
+</tr>
+<tr>
+<td data-label="Purpose">Push notifications (announcements, replies to reports, followers, rewards)</td>
+<td data-label="Legal basis (GDPR)">Art. 6(1)(b) and (f) – legitimate interest in informing you about the operation of the service; you can turn them off</td>
+</tr>
+<tr>
+<td data-label="Purpose">Displaying ads in the free plan</td>
+<td data-label="Legal basis (GDPR)">Art. 6(1)(f) – financing the free version; for personalised ads and access to information on the device – consent (Art. 6(1)(a)) where required by law</td>
+</tr>
+<tr>
+<td data-label="Purpose">Handling feedback and bug reports, replies from the team</td>
+<td data-label="Legal basis (GDPR)">Art. 6(1)(f) – developing the app and fixing errors; Art. 6(1)(b) as regards helping you use the service</td>
+</tr>
+<tr>
+<td data-label="Purpose">Security, abuse prevention, usage limits, team activity log, moderation of display names</td>
+<td data-label="Legal basis (GDPR)">Art. 6(1)(f) – protecting the service and its users</td>
+</tr>
+<tr>
+<td data-label="Purpose">Monitoring the costs of AI features and service statistics</td>
+<td data-label="Legal basis (GDPR)">Art. 6(1)(f)</td>
+</tr>
+<tr>
+<td data-label="Purpose">Handling account deletion and exercising your rights</td>
+<td data-label="Legal basis (GDPR)">Art. 6(1)(c)</td>
+</tr>
+<tr>
+<td data-label="Purpose">Establishing, exercising or defending legal claims</td>
+<td data-label="Legal basis (GDPR)">Art. 6(1)(f)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Providing data is voluntary, but without an e-mail address (or sign-in through an external provider) you cannot create an account, and without an account some features (e.g. synchronisation, leaderboard, AI features, purchases) are unavailable.</p>
+<p class="back"><a href="#toc">↑ Back to table of contents</a></p>
+</section>
+<section id="s5" aria-labelledby="h-s5">
+<h2 id="h-s5"><a class="anchor" href="#s5" aria-hidden="true">#</a>5. Account and sign-in</h2>
+<ul>
+<li><strong>Registration with e-mail:</strong> the account is created by the Supabase Auth authentication service. We pass your password to this service during registration and sign-in; the app does not store it on the device. Supabase Auth sends e-mails to confirm your address and to reset your password.</li>
+<li><strong>Sign-in with Google, GitHub or Discord:</strong> sign-in takes place in the browser on the selected provider's page (protected with PKCE). The provider passes basic account data to Supabase Auth – usually the e-mail address and the account identifier with the provider and, depending on the provider, also the name and profile picture address. We do not receive your password for the provider account. After sign-in, the LearnCode return page passes a one-time sign-in code to the app.</li>
+<li><strong>Linked accounts:</strong> in the app you can link several sign-in methods to one account.</li>
+<li><strong>Session:</strong> after sign-in the app stores session tokens on the device. On Android they are encrypted with a key kept in the Android Keystore.</li>
+<li><strong>Display name:</strong> a new account receives a display name consisting of the word "Uczeń" ("Student") and a random code – it is not derived from your e-mail address. You can change it in your profile.</li>
+<li><strong>Guest mode:</strong> some features work without an account. A guest's progress is stored on the device and is transferred to an account only after it is created.</li>
+<li><strong>Team access:</strong> members of the LearnCode team with the appropriate permissions (administrators, moderators) can see the account's e-mail address, roles, plan, statistics and reports in the team panel – to the extent needed to support users, moderate and keep the service secure. Team actions on accounts are recorded in a log.</li>
+</ul>
+<p class="back"><a href="#toc">↑ Back to table of contents</a></p>
+</section>
+<section id="s6" aria-labelledby="h-s6">
+<h2 id="h-s6"><a class="anchor" href="#s6" aria-hidden="true">#</a>6. Learning, progress and gamification</h2>
+<p>To make the app work, we store in your account: progress in lessons and courses, quiz answers and their evaluation (including open answers and solutions to coding tasks), attempt history, XP and level, gem balance and history, daily learning streak and streak freezes, activity calendar (dates and number of activities), lesson sessions (start and end time – used, among other things, for energy and for challenges related to learning time), energy status, daily challenges and their rewards, achievements, leaderboard place rewards, preferred programming language and current course.</p>
+<p>The app also sends the time zone set on your device (e.g. "Europe/Warsaw") so that the start of the day for streaks, challenges and limits is calculated correctly. We do not use GPS location.</p>
+<p class="back"><a href="#toc">↑ Back to table of contents</a></p>
+</section>
+<section id="s7" aria-labelledby="h-s7">
+<h2 id="h-s7"><a class="anchor" href="#s7" aria-hidden="true">#</a>7. Public profile, leaderboard and following</h2>
+<ul>
+<li><strong>What other signed-in users see:</strong> your display name, avatar, level, total XP, leaderboard position, streak, number of completed lessons, passed quizzes, courses and challenges, number of achievements, leaderboard medals, month of joining, ranks and the number of followers and followed accounts. The PRO and PRO+ ranks reveal that you have an active paid plan, and the administrator, moderator and tester ranks reveal that you belong to the team. Other users never see your e-mail address.</li>
+<li><strong>Leaderboard:</strong> the weekly or monthly leaderboard shows your display name, avatar, rank, XP earned in the period and the reward for your place.</li>
+<li><strong>Search and following:</strong> other users can find you by display name and follow your profile (following is one-way). Only you can see the lists of your followers and of the accounts you follow; others see only their numbers.</li>
+<li><strong>Your settings (Settings):</strong> "Leaderboard" – when turned off, you do not appear in the leaderboard and cannot view it; "Private profile" – others cannot open your profile, find you in search or start following you; "Hide me in the leaderboard" – available only to the owner and administrators.</li>
+<li><strong>Moderation:</strong> display names that break the rules may be changed or blocked by moderators.</li>
+</ul>
+<p class="back"><a href="#toc">↑ Back to table of contents</a></p>
+</section>
+<section id="s8" aria-labelledby="h-s8">
+<h2 id="h-s8"><a class="anchor" href="#s8" aria-hidden="true">#</a>8. AI features: AI Tutor, AI Progress Analyzer and AI Quiz Generator</h2>
+<p>The AI features use the OpenAI API. The app does not connect to OpenAI directly – requests are sent by our server (Supabase Edge Functions), and the API key is stored only on the server. You launch the AI features yourself; their availability and limits depend on your plan.</p>
+<h3 id="s8-1"><a class="anchor" href="#s8-1" aria-hidden="true">#</a>8.1. What data is sent to OpenAI</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Data sent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Feature">AI Tutor</td>
+<td data-label="Data sent">your new message, the latest messages of the conversation (yours and the AI's replies, within the limit), an automatic summary of the earlier part of the conversation and context: interface language, preferred programming language, number of completed lessons, title and level of the current course</td>
+</tr>
+<tr>
+<td data-label="Feature">AI Progress Analyzer</td>
+<td data-label="Data sent">a summary prepared by our server from your activity: completed lessons, quiz answers and their correctness, topic mastery, accuracy by question type and language, weekly history, active days, pace, frequent mistakes (including question texts), next lessons of the course, previous report, time zone and preferred programming language</td>
+</tr>
+<tr>
+<td data-label="Feature">AI Quiz Generator</td>
+<td data-label="Data sent">the chosen topic, notes you typed or the title and content of the selected lesson, the programming language and the questions from the lesson's quiz</td>
+</tr>
+</tbody>
+</table></div>
+<p>We do not send your e-mail address, display name or account identifier to OpenAI. Instead, we pass a pseudonymous identifier (a SHA-256 hash of the account identifier), which OpenAI uses to detect abuse. Requests are sent with a setting that turns off storage of responses on OpenAI's side for later use (store=false). According to OpenAI's documentation, data sent through the API is not used to train models by default and may be kept in abuse-monitoring logs for up to 30 days.</p>
+<h3 id="s8-2"><a class="anchor" href="#s8-2" aria-hidden="true">#</a>8.2. History of conversations, analyses and quizzes</h3>
+<ul>
+<li>Conversations with the AI Tutor (messages and automatic summaries), AI Progress Analyzer reports and AI Quiz Generator quizzes together with your answers and results are stored in your account so that you can return to them.</li>
+<li>In the app, only you can see the history of your conversations, analyses and quizzes. You can delete a single conversation, analysis or quiz; deletion does not restore the used limit.</li>
+<li>The team has no access to the content of conversations in the app panel. It sees aggregate usage and cost statistics and information about failed calls (e.g. error code, model, display name and e-mail address of the account) in order to control costs and fix faults. Technical access to the database is limited to the people who administer the infrastructure, to the extent necessary to maintain the service.</li>
+</ul>
+<h3 id="s8-3"><a class="anchor" href="#s8-3" aria-hidden="true">#</a>8.3. Limits and usage records</h3>
+<p>For each AI feature we store usage counters (e.g. the number of messages in a month) and a technical record of calls: model, number of tokens, estimated cost, status and time. They are used to enforce plan limits and to control costs.</p>
+<h3 id="s8-4"><a class="anchor" href="#s8-4" aria-hidden="true">#</a>8.4. Important advice</h3>
+<ul>
+<li>Do not include personal data (your own or anyone else's), passwords, API keys or other confidential information in messages, notes or code.</li>
+<li>AI answers are generated automatically and may contain errors. The AI Progress Analyzer report is for information only (section 24).</li>
+</ul>
+<p class="back"><a href="#toc">↑ Back to table of contents</a></p>
+</section>
+<section id="s9" aria-labelledby="h-s9">
+<h2 id="h-s9"><a class="anchor" href="#s9" aria-hidden="true">#</a>9. Running code (OnlineCompiler)</h2>
+<ul>
+<li>When you run a program in the editor or console, or submit a solution to a practical task, the app sends the source code, the selected language and the program's input data to our server. The server passes them to the OnlineCompiler service (onlinecompiler.io), which executes the code in an isolated environment and returns the result. We do not pass your account data to OnlineCompiler.</li>
+<li>We store the results of practical tasks and your solutions in your account. Run counters (used for limits) are deleted automatically after 2 days.</li>
+<li>Code files saved in the app are stored on your device; they reach the server only when you run the code or submit a solution.</li>
+</ul>
+<p class="back"><a href="#toc">↑ Back to table of contents</a></p>
+</section>
+<section id="s10" aria-labelledby="h-s10">
+<h2 id="h-s10"><a class="anchor" href="#s10" aria-hidden="true">#</a>10. Content translation (Cloudflare Workers AI)</h2>
+<p>Educational content prepared by the team (courses, chapters, lessons, quizzes, questions and projects) may be machine-translated into the other app languages by the Cloudflare Workers AI service. Only the texts of that content are sent to this service – we do not send any user data to it.</p>
+<p class="back"><a href="#toc">↑ Back to table of contents</a></p>
+</section>
+<section id="s11" aria-labelledby="h-s11">
+<h2 id="h-s11"><a class="anchor" href="#s11" aria-hidden="true">#</a>11. Notifications</h2>
+<ul>
+<li><strong>Learning reminders:</strong> the daily reminder at the time you choose is scheduled locally on your device; it does not require sending data to the server.</li>
+<li><strong>Push notifications (Android):</strong> after you sign in and enable notifications, the app registers the device with Firebase Cloud Messaging (Google) and stores in our database the notification token, a random installation identifier, the platform, language and app version. We send: announcements from the team, information about replies to your reports, notifications about new followers (at most one every 12 hours, combined into a counter), about unlocked achievements with a reward (at most one per day) and about leaderboard place rewards (one per period). There are at most 3 notifications about followers, achievements and the leaderboard per day in total, and their content contains only numbers – without the names of other users.</li>
+<li><strong>Control:</strong> you can turn off notifications about followers and about rewards and the leaderboard in Settings, and all notifications in the Android system settings. Signing out unregisters the device, and a request to delete your account immediately removes device registrations.</li>
+<li>To deliver notifications, Google processes the device token and the notification content; Firebase may also use its own installation identifier.</li>
+</ul>
+<p class="back"><a href="#toc">↑ Back to table of contents</a></p>
+</section>
+<section id="s12" aria-labelledby="h-s12">
+<h2 id="h-s12"><a class="anchor" href="#s12" aria-hidden="true">#</a>12. Payments and subscriptions (Google Play)</h2>
+<ul>
+<li>You buy subscriptions (e.g. PRO, PRO+) and gem packs through the Google Play billing system. Payment is handled by Google; we do not receive your card details or other payment data. Google's privacy policy applies to the payment.</li>
+<li>To assign a purchase to your account, the app passes an encoded (pseudonymous) account identifier to Google Play – not your e-mail address.</li>
+<li>We store and verify with Google (Google Play Developer API): product identifier, plan, purchase token, order number, purchase type, status, purchase, renewal and expiry dates and purchase acknowledgement. Google Play also sends us notifications about subscription changes (via the Google Cloud Pub/Sub service).</li>
+<li>Deleting your account does not cancel a Google Play subscription – cancel it in the Google Play app (Payments &amp; subscriptions).</li>
+</ul>
+<p class="back"><a href="#toc">↑ Back to table of contents</a></p>
+</section>
+<section id="s13" aria-labelledby="h-s13">
+<h2 id="h-s13"><a class="anchor" href="#s13" aria-hidden="true">#</a>13. Advertising (Google AdMob)</h2>
+<ul>
+<li>In the free plan on Android, a full-screen Google AdMob ad may be shown after some lessons are completed. There are no ads in the PRO and PRO+ plans.</li>
+<li>The Google Mobile Ads SDK may collect the device's advertising ID, information about the device and the app, the IP address and information about interactions with ads. Google uses them to serve ads, measure their effectiveness and prevent fraud, and to serve personalised ads once the required consent has been obtained. Google processes this data in accordance with its own privacy policy.</li>
+<li>We do not pass your e-mail address or learning data to AdMob. In your account we store only the ad mode (test or production); it is changed by an administrator and the changes are recorded in a history log.</li>
+<li>You can reset or delete the advertising ID in the Android system settings.</li>
+</ul>
+<p class="back"><a href="#toc">↑ Back to table of contents</a></p>
+</section>
+<section id="s14" aria-labelledby="h-s14">
+<h2 id="h-s14"><a class="anchor" href="#s14" aria-hidden="true">#</a>14. Feedback, bug reports and diagnostics</h2>
+<ul>
+<li><strong>Feedback:</strong> we store the category and text of the feedback together with the app version and platform. Feedback is reviewed by the team.</li>
+<li><strong>Bug reports:</strong> we store the category, title, description, steps to reproduce, severity and diagnostic data: app version, platform, operating system version, window size and versions of the app's libraries. The diagnostic data does not contain device identifiers. At your request (an option in the form) we attach app logs – before sending they are sanitised on the device (tokens, keys, passwords and e-mail addresses, among other things, are removed) and then sanitised again on the server. The team may reply to a report in the app; you will then receive a notification.</li>
+<li><strong>Shaking the phone:</strong> a strong shake opens a question asking whether you want to report a bug. Accelerometer readings are analysed only on the device, only while the app is open, and are neither stored nor sent. You can turn this feature off in Settings.</li>
+<li><strong>Diagnostic log:</strong> the app keeps a technical log on the device (a few files with a total size below 1 MB, with sanitised data), which reaches us only if you attach it to a report.</li>
+</ul>
+<p class="back"><a href="#toc">↑ Back to table of contents</a></p>
+</section>
+<section id="s15" aria-labelledby="h-s15">
+<h2 id="h-s15"><a class="anchor" href="#s15" aria-hidden="true">#</a>15. Data stored on your device</h2>
+<p>On the device we store: settings (language, theme, accent colour, notifications, vibrations, shake, reminder time), learning and synchronisation status, code drafts and code files, encrypted session tokens, temporary state of sign-in through an external provider, the saved ad configuration, the diagnostic log and home-screen widget data (streak, XP and widget texts – in the Android settings storage). Signing out ends the session, unregisters the device from push notifications and removes the account data from the widget. You can delete the remaining data by clearing the app data or uninstalling the app.</p>
+<p class="back"><a href="#toc">↑ Back to table of contents</a></p>
+</section>
+<section id="s16" aria-labelledby="h-s16">
+<h2 id="h-s16"><a class="anchor" href="#s16" aria-hidden="true">#</a>16. Cookies and similar technologies</h2>
+<ul>
+<li>The app does not use cookies. It uses the device storage described in section 15 and identifiers: a random installation identifier and the notification token (section 11), the Firebase installation identifier and – in the free plan – the advertising ID used by Google AdMob (section 13).</li>
+<li>The auxiliary LearnCode web pages (the sign-in return page and the account deletion page), served by GitHub Pages, do not use their own cookies or any analytics or advertising scripts. The hosting provider (GitHub) may record technical connection data, e.g. the IP address.</li>
+<li>Sign-in with Google, GitHub or Discord takes place on those providers' pages, which may use their own cookies in accordance with their policies.</li>
+</ul>
+<p class="back"><a href="#toc">↑ Back to table of contents</a></p>
+</section>
+<section id="s17" aria-labelledby="h-s17">
+<h2 id="h-s17"><a class="anchor" href="#s17" aria-hidden="true">#</a>17. Recipients of data and processors</h2>
+<p>We disclose data only to entities that help us provide the service, to the extent necessary for the given purpose:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Recipient</th>
+<th>Scope and purpose</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Recipient">Supabase, Inc.</td>
+<td data-label="Scope and purpose">database, authentication (Supabase Auth), server functions (Edge Functions), sending authentication e-mails</td>
+<td data-label="Role">processor</td>
+</tr>
+<tr>
+<td data-label="Recipient">OpenAI</td>
+<td data-label="Scope and purpose">AI features (section 8)</td>
+<td data-label="Role">processor</td>
+</tr>
+<tr>
+<td data-label="Recipient">OnlineCompiler (onlinecompiler.io)</td>
+<td data-label="Scope and purpose">code execution (section 9)</td>
+<td data-label="Role">processor</td>
+</tr>
+<tr>
+<td data-label="Recipient">Cloudflare, Inc.</td>
+<td data-label="Scope and purpose">translation of educational content – no user data (section 10)</td>
+<td data-label="Role">service provider</td>
+</tr>
+<tr>
+<td data-label="Recipient">Google (Firebase Cloud Messaging)</td>
+<td data-label="Scope and purpose">delivering push notifications (section 11)</td>
+<td data-label="Role">processor</td>
+</tr>
+<tr>
+<td data-label="Recipient">Google (Google Play, payments)</td>
+<td data-label="Scope and purpose">purchases and subscriptions, purchase verification (section 12)</td>
+<td data-label="Role">independent controller for payments</td>
+</tr>
+<tr>
+<td data-label="Recipient">Google (AdMob)</td>
+<td data-label="Scope and purpose">ads in the free plan (section 13)</td>
+<td data-label="Role">independent controller</td>
+</tr>
+<tr>
+<td data-label="Recipient">Google, GitHub, Inc., Discord Inc.</td>
+<td data-label="Scope and purpose">sign-in through an external provider (section 5); GitHub also hosts the auxiliary pages (section 16)</td>
+<td data-label="Role">independent controllers of the data of your accounts with these providers</td>
+</tr>
+<tr>
+<td data-label="Recipient">LearnCode team</td>
+<td data-label="Scope and purpose">people with administrator or moderator permissions – user support, moderation, security</td>
+<td data-label="Role">persons authorised by the controller</td>
+</tr>
+<tr>
+<td data-label="Recipient">Public authorities</td>
+<td data-label="Scope and purpose">where required by law</td>
+<td data-label="Role">independent controllers</td>
+</tr>
+</tbody>
+</table></div>
+<p>We do not sell personal data and do not share it for third parties' marketing purposes.</p>
+<p class="back"><a href="#toc">↑ Back to table of contents</a></p>
+</section>
+<section id="s18" aria-labelledby="h-s18">
+<h2 id="h-s18"><a class="anchor" href="#s18" aria-hidden="true">#</a>18. Transfers of data outside the European Economic Area</h2>
+<p>Some providers (including OpenAI, Google, Cloudflare, GitHub, Discord and, depending on the configuration, also Supabase and OnlineCompiler) process data in the United States or other countries outside the EEA. In such cases the transfer is based on a decision of the European Commission finding an adequate level of protection (e.g. the EU-US Data Privacy Framework – for certified entities) or on standard contractual clauses approved by the European Commission (Art. 46(2)(c) GDPR). You can ask for information about the safeguards applied by writing to the address in section 1.</p>
+<p class="back"><a href="#toc">↑ Back to table of contents</a></p>
+</section>
+<section id="s19" aria-labelledby="h-s19">
+<h2 id="h-s19"><a class="anchor" href="#s19" aria-hidden="true">#</a>19. How long we keep data</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Retention period</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Data">Account, profile, learning data, gems, follow relationships, settings</td>
+<td data-label="Retention period">until the account is deleted; after a deletion request – no later than 30 days (section 21)</td>
+</tr>
+<tr>
+<td data-label="Data">AI Tutor conversations, AI Progress Analyzer reports, AI Quiz Generator quizzes</td>
+<td data-label="Retention period">until you delete them or until the account is deleted</td>
+</tr>
+<tr>
+<td data-label="Data">Technical AI call records (model, tokens, cost, status)</td>
+<td data-label="Retention period">until the account is deleted; after the account is deleted they remain without a link to the account as settlement data 30 days</td>
+</tr>
+<tr>
+<td data-label="Data">Data at OpenAI</td>
+<td data-label="Retention period">according to OpenAI, up to 30 days in abuse-monitoring logs</td>
+</tr>
+<tr>
+<td data-label="Data">Code run counters</td>
+<td data-label="Retention period">2 days</td>
+</tr>
+<tr>
+<td data-label="Data">Device registrations for push notifications</td>
+<td data-label="Retention period">until sign-out, an account deletion request or invalidation of the token</td>
+</tr>
+<tr>
+<td data-label="Data">Notification queue and delivery statuses</td>
+<td data-label="Retention period">until the account is deleted</td>
+</tr>
+<tr>
+<td data-label="Data">Feedback, bug reports with diagnostic data and replies from the team</td>
+<td data-label="Retention period">until the account is deleted</td>
+</tr>
+<tr>
+<td data-label="Data">Entries in the team activity log concerning your account</td>
+<td data-label="Retention period">until the account is deleted (no later than 30 days after the request)</td>
+</tr>
+<tr>
+<td data-label="Data">Purchase data (token, product, status, dates)</td>
+<td data-label="Retention period">after the account is deleted they remain without a link to the account for the period required by law (e.g. tax law) and until claims become time-barred 30 days</td>
+</tr>
+<tr>
+<td data-label="Data">Database backups</td>
+<td data-label="Retention period">until the backup is overwritten</td>
+</tr>
+<tr>
+<td data-label="Data">Technical logs of infrastructure providers (e.g. IP addresses)</td>
+<td data-label="Retention period">according to the providers' rules</td>
+</tr>
+<tr>
+<td data-label="Data">Data on the device</td>
+<td data-label="Retention period">until sign-out (session data), clearing the app data or uninstalling the app</td>
+</tr>
+</tbody>
+</table></div>
+<p class="back"><a href="#toc">↑ Back to table of contents</a></p>
+</section>
+<section id="s20" aria-labelledby="h-s20">
+<h2 id="h-s20"><a class="anchor" href="#s20" aria-hidden="true">#</a>20. Your rights</h2>
+<p>Under the conditions set out in the GDPR, you have the right to:</p>
+<ul>
+<li>access your data and obtain a copy of it (Art. 15),</li>
+<li>rectify your data (Art. 16),</li>
+<li>erasure of your data (Art. 17),</li>
+<li>restriction of processing (Art. 18),</li>
+<li>data portability for data we process by automated means on the basis of a contract or consent (Art. 20),</li>
+<li>object to processing based on legitimate interest (Art. 21),</li>
+<li>withdraw consent at any time, without affecting the lawfulness of processing before its withdrawal (Art. 7(3)),</li>
+<li>lodge a complaint with a supervisory authority (section 26).</li>
+</ul>
+<p>You can exercise some of these rights directly in the app: change your display name and avatar, privacy and notification settings, delete AI conversations, analyses and quizzes, and delete your entire account. For other matters, write to the e-mail address in section 1. We will reply without undue delay and no later than within one month (in justified cases this period may be extended by a further two months – we will inform you about it). We may ask you to confirm your identity, e.g. by sending a message from the e-mail address assigned to your account.</p>
+<p class="back"><a href="#toc">↑ Back to table of contents</a></p>
+</section>
+<section id="s21" aria-labelledby="h-s21">
+<h2 id="h-s21"><a class="anchor" href="#s21" aria-hidden="true">#</a>21. Deleting your account and data</h2>
+<ul>
+<li><strong>In the app:</strong> Profile → "Account" section → "Delete account" and confirm.</li>
+<li><strong>Without access to the app:</strong> use the page https://dominik676767.github.io/LearnCode/delete-account.html or write to the e-mail address in section 1 from the address assigned to your account.</li>
+<li><strong>Immediately after the request:</strong> the account is blocked (sign-in and all operations), the profile is anonymised and removed from the leaderboard, and we delete device registrations for notifications and follow relationships.</li>
+<li><strong>No later than after 30 days:</strong> the account and the data associated with it (profile, progress, results, gems, subscriptions in our database, AI conversations, reports, log entries concerning the account) are permanently deleted by an automatic task that runs every day.</li>
+<li><strong>Exceptions:</strong> purchase data and technical AI call records remain without a link to the account (section 19); data may remain in backups until they are overwritten; data processed by Google (Google Play, AdMob, Firebase) and OpenAI is subject to the rules of those entities; you delete data on the device by uninstalling the app.</li>
+<li><strong>Subscription:</strong> deleting your account does not cancel a Google Play subscription – cancel it in Google Play.</li>
+</ul>
+<p class="back"><a href="#toc">↑ Back to table of contents</a></p>
+</section>
+<section id="s22" aria-labelledby="h-s22">
+<h2 id="h-s22"><a class="anchor" href="#s22" aria-hidden="true">#</a>22. Data security</h2>
+<p>We apply technical and organisational measures appropriate to the risk, including:</p>
+<ul>
+<li>encrypted connections (HTTPS) between the app and the server and between the server and service providers,</li>
+<li>encryption of session tokens on Android devices with a key kept in the Android Keystore,</li>
+<li>keeping keys for external services (OpenAI, OnlineCompiler, Cloudflare, Google) only on the server – never in the app,</li>
+<li>access control in the database (row-level security and permission checks on the server) and an additional unlock of the team panel, which locks after a period of inactivity,</li>
+<li>sign-in through external providers protected with PKCE,</li>
+<li>removing tokens, passwords and e-mail addresses from diagnostic logs before they are sent,</li>
+<li>a pseudonymous identifier instead of the account identifier in requests to OpenAI,</li>
+<li>usage limits for AI features, code execution and report submission.</li>
+</ul>
+<p>No system can guarantee complete security. In the event of a personal data breach, we will act in accordance with Articles 33 and 34 GDPR, including – where required – notifying the supervisory authority and you.</p>
+<p class="back"><a href="#toc">↑ Back to table of contents</a></p>
+</section>
+<section id="s23" aria-labelledby="h-s23">
+<h2 id="h-s23"><a class="anchor" href="#s23" aria-hidden="true">#</a>23. Children and minimum age</h2>
+<p>LearnCode is intended for people who are at least 13 years old. Younger people may use the app only with the consent of a parent or legal guardian, if the law of their country requires it. The app does not ask for a date of birth and does not verify age. If you are a parent or guardian and believe that a child has provided us with data without the required consent, write to the address in section 1 – we will delete it.</p>
+<p class="back"><a href="#toc">↑ Back to table of contents</a></p>
+</section>
+<section id="s24" aria-labelledby="h-s24">
+<h2 id="h-s24"><a class="anchor" href="#s24" aria-hidden="true">#</a>24. Automated decision-making and profiling</h2>
+<p>We do not make decisions based solely on automated processing that would produce legal effects concerning you or similarly significantly affect you (Art. 22 GDPR). The app automatically: evaluates answers to quizzes and tasks, calculates XP, streaks, the leaderboard and rewards, selects daily challenges, applies plan limits and – at your request – prepares the AI Progress Analyzer progress analysis, which is for information only. Personalised ads (if you consent to them) are selected by Google.</p>
+<p class="back"><a href="#toc">↑ Back to table of contents</a></p>
+</section>
+<section id="s25" aria-labelledby="h-s25">
+<h2 id="h-s25"><a class="anchor" href="#s25" aria-hidden="true">#</a>25. Changes to this privacy policy</h2>
+<p>We update this policy when the app's features, providers or the law change. The date of the last update is given at the beginning of the document. We will inform you in the app (e.g. through an announcement) about significant changes before they take effect.</p>
+<p class="back"><a href="#toc">↑ Back to table of contents</a></p>
+</section>
+<section id="s26" aria-labelledby="h-s26">
+<h2 id="h-s26"><a class="anchor" href="#s26" aria-hidden="true">#</a>26. Contact and complaints to the supervisory authority</h2>
+<ul>
+<li><strong>Contact regarding personal data:</strong> learncode.privacy@gmail.com.</li>
+<li><strong>Complaint:</strong> if you believe that we process your data unlawfully, you can lodge a complaint with the supervisory authority in the EU Member State of your habitual residence, place of work or place of the alleged infringement. In Poland this is the President of the Personal Data Protection Office (Prezes Urzędu Ochrony Danych Osobowych), ul. Stanisława Moniuszki 1A, 00-014 Warsaw, <a href="https://uodo.gov.pl">uodo.gov.pl</a>.</li>
+</ul>
+<p class="back"><a href="#toc">↑ Back to table of contents</a></p>
+</section>
+    </article>
+  </main>
+</div>
+<footer>
+  <p>LearnCode · LearnCode Privacy Policy</p>
+</footer>
+</body>
+</html>
