@@ -3,41 +3,44 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1020">
+  <meta name="theme-color" content="#0029ba">
   <meta name="robots" content="noindex">
   <!-- Kod logowania nie może trafić do innych serwisów: brak zewnętrznych zasobów, brak nagłówka Referer. -->
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
   <title>LearnCode — logowanie</title>
+  <!-- Wygląd jak w całej witrynie LearnCode (site/LearnCode/assets/css/site.css), ale wbudowany w stronę:
+       strona przekazuje kod logowania, więc nie wczytuje żadnych plików (CSP: default-src 'none'). -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1254 1254'%3E%3Crect width='1254' height='1254' rx='255' fill='%230029BA'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='92' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M430 470 205 622 430 775M824 470 1049 622 824 775M725 390 545 870'/%3E%3C/g%3E%3C/svg%3E">
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #f4f7ff;
-      background: radial-gradient(ellipse at 18% 12%, rgba(66, 117, 255, .22), transparent 38%),
-                  radial-gradient(ellipse at 82% 88%, rgba(45, 204, 165, .12), transparent 36%), #0b1020; }
-    .card { width: min(100%, 460px); padding: 38px 28px 28px; text-align: center; border: 1px solid rgba(164, 190, 245, .16);
-      border-radius: 26px; background: rgba(19, 29, 51, .78); box-shadow: 0 24px 80px rgba(0, 0, 0, .35); backdrop-filter: blur(18px); }
-    .brand { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 30px; font-size: 19px; font-weight: 750; letter-spacing: -.5px; }
-    .logo { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; color: #071326;
-      background: linear-gradient(135deg, #9bcaff, #648dff); font-weight: 900; }
-    .icon { display: grid; place-items: center; width: 72px; height: 72px; margin: 0 auto 22px; border-radius: 50%;
-      border: 1px solid rgba(155, 202, 255, .3); background: rgba(100, 141, 255, .12); font-size: 32px; }
-    .icon.ok { color: #43dfaa; border-color: rgba(67, 223, 170, .25); background: rgba(67, 223, 170, .11); }
-    .icon.err { color: #ff8f8f; border-color: rgba(255, 143, 143, .3); background: rgba(255, 110, 110, .1); }
-    h1 { margin: 0 0 10px; font-size: clamp(23px, 6vw, 28px); line-height: 1.2; letter-spacing: -.8px; }
-    p { margin: 0 0 18px; color: #c3cde2; line-height: 1.5; }
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Noto Sans", sans-serif; color: #0b1546; background: #0029ba; }
+    .card { width: min(100%, 460px); padding: 34px 28px 26px; text-align: center; border-radius: 24px; background: #fff;
+      box-shadow: 0 40px 80px -30px rgba(3, 8, 40, .6); }
+    .brand { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 28px; font-size: 19px; font-weight: 700; letter-spacing: -.4px; }
+    .brand svg { width: 34px; height: 34px; }
+    .icon { display: grid; place-items: center; width: 72px; height: 72px; margin: 0 auto 20px; border-radius: 50%;
+      color: #0029ba; background: #e8edff; font-size: 30px; font-weight: 700; }
+    .icon.ok { color: #0d7a4f; background: #def7ea; }
+    .icon.err { color: #b3261e; background: #fde7e4; }
+    h1 { margin: 0 0 10px; font-size: clamp(23px, 6vw, 28px); line-height: 1.15; letter-spacing: -.6px; }
+    p { margin: 0 0 18px; color: #3b4673; line-height: 1.5; }
     .button { display: block; width: 100%; margin: 10px 0 0; padding: 14px 18px; border: 0; border-radius: 14px; cursor: pointer;
-      font: inherit; font-weight: 700; text-decoration: none; color: #071326; background: linear-gradient(135deg, #9bcaff, #648dff); }
-    .button.secondary { color: #f4f7ff; background: rgba(164, 190, 245, .12); border: 1px solid rgba(164, 190, 245, .2); }
-    .code { margin: 18px 0 6px; padding: 14px; border-radius: 14px; background: #0e1730; border: 1px dashed rgba(164, 190, 245, .35);
-      font-family: "Cousine", ui-monospace, monospace; font-size: 15px; word-break: break-all; user-select: all; }
+      font: inherit; font-weight: 700; text-decoration: none; color: #fff; background: #0029ba; }
+    .button:hover { background: #001c86; }
+    .button.secondary { color: #0029ba; background: #fff; border: 2px solid #b9c3e6; }
+    .button.secondary:hover { border-color: #0029ba; }
+    .button:focus-visible { outline: 3px solid #ffc23d; outline-offset: 3px; }
+    .code { margin: 18px 0 6px; padding: 14px; border-radius: 14px; background: #f3f5fc; border: 1.5px dashed #b9c3e6;
+      font-family: "Cousine", ui-monospace, Menlo, Consolas, monospace; font-size: 15px; word-break: break-all; user-select: all; }
     .hidden { display: none; }
-    .small { margin-top: 22px; padding-top: 16px; border-top: 1px solid rgba(164, 190, 245, .12); color: #8f9db8; font-size: 12px; }
+    .small { margin-top: 22px; padding-top: 16px; border-top: 1px solid #d6dcf1; color: #66709a; font-size: 12px; }
   </style>
 </head>
 <body>
   <main class="card" aria-live="polite">
-    <div class="brand"><span class="logo">L</span> LearnCode</div>
+    <div class="brand"><svg viewBox="0 0 1254 1254" aria-hidden="true"><rect width="1254" height="1254" rx="255" fill="#0029BA"/><g fill="none" stroke="#fff" stroke-width="92" stroke-linecap="round" stroke-linejoin="round"><path d="M430 470 205 622 430 775M824 470 1049 622 824 775M725 390 545 870"/></g></svg> LearnCode</div>
     <div id="icon" class="icon" aria-hidden="true">…</div>
     <h1 id="title">Wracamy do aplikacji…</h1>
     <p id="text">Za chwilę otworzy się aplikacja LearnCode i dokończy logowanie.</p>
@@ -64,6 +67,49 @@
       });
     });
     var safe = /^[A-Za-z0-9._~-]{1,512}$/;
+    var $ = function (id) { return document.getElementById(id); };
+    // 2.7.1: link resetu hasła z e-maila (szablon Supabase „Reset Password”: ?type=recovery&token_hash={{ .TokenHash }}).
+    // Strona nie weryfikuje tokenu i niczego nie wysyła — tylko przekazuje go do aplikacji, która użyje go razem
+    // z nowym hasłem (jednorazowo, z terminem ważności po stronie Supabase).
+    var tokenHash = /^[A-Za-z0-9_-]{16,256}$/.test(params.token_hash || "") ? params.token_hash : "";
+    // 2.7.1: potwierdzenie adresu e-mail (link z wiadomości „Confirm signup” / zmiany adresu) — Supabase wraca tu
+    // z tokenami sesji we fragmencie adresu. Strona ich NIE przekazuje: usuwa je z paska adresu i prosi o logowanie.
+    if (params.access_token || /^(signup|email|email_change|invite|magiclink)$/.test(params.type || "")) {
+      try { history.replaceState(null, "", location.pathname); } catch (ignore) {}
+      $("icon").className = "icon ok";
+      $("icon").textContent = "✓";
+      $("title").textContent = "Adres e-mail potwierdzony";
+      $("text").textContent = "Wróć do aplikacji LearnCode i zaloguj się adresem e-mail i hasłem.";
+      return;
+    }
+    if (params.type === "recovery") {
+      var store = "https://play.google.com/store/apps/details?id=org.dominik.learncode";
+      $("icon").textContent = "🔑";
+      if (!tokenHash) {
+        $("icon").className = "icon err";
+        $("title").textContent = "Link jest nieprawidłowy";
+        $("text").textContent = "Otwórz aplikację LearnCode i wybierz „Nie pamiętasz hasła?”, aby wysłać nowy kod.";
+        return;
+      }
+      var recoveryTail = "auth/callback?type=recovery&token_hash=" + encodeURIComponent(tokenHash);
+      var recoveryFallback = location.href.split("#")[0] + "&fallback=1";
+      var recoveryTarget = /Android/i.test(navigator.userAgent)
+        ? "intent://" + recoveryTail + "#Intent;scheme=learncode;S.browser_fallback_url=" + encodeURIComponent(recoveryFallback) + ";end"
+        : "learncode://" + recoveryTail;
+      $("title").textContent = "Ustaw nowe hasło w aplikacji";
+      $("text").textContent = "Za chwilę otworzy się aplikacja LearnCode, w której ustawisz nowe hasło. Link działa tylko raz i przez ograniczony czas.";
+      $("open").href = recoveryTarget;
+      $("open").textContent = "Otwórz aplikację LearnCode";
+      $("open").classList.remove("hidden");
+      if (params.fallback === "1") {
+        $("text").textContent = "Nie udało się otworzyć aplikacji. Jeśli nie masz jej na tym urządzeniu, zainstaluj ją z Google Play, a potem w aplikacji wybierz „Nie pamiętasz hasła?” i wpisz kod z wiadomości e-mail.";
+        $("open").href = store;
+        $("open").textContent = "LearnCode w Google Play";
+        return;
+      }
+      setTimeout(function () { window.location.href = recoveryTarget; }, 60);
+      return;
+    }
     var code = safe.test(params.code || "") ? params.code : "";
     var flow = safe.test(params.flow || "") ? params.flow : "";
     var error = (params.error || params.error_code || "").slice(0, 80);
@@ -78,7 +124,6 @@
     var fallback = location.href.split("#")[0] + (location.search ? "&" : "?") + "fallback=1";
     var intent = "intent://" + tail + "#Intent;scheme=learncode;S.browser_fallback_url=" + encodeURIComponent(fallback) + ";end";
     var target = isAndroid ? intent : scheme;
-    var $ = function (id) { return document.getElementById(id); };
     var open = $("open");
     open.href = target;
 

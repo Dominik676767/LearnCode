@@ -3,99 +3,363 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1020">
-  <title>LearnCode — potwierdzono</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: #f4f7ff;
-      background:
-        radial-gradient(ellipse at 18% 12%, rgba(66, 117, 255, .22), transparent 38%),
-        radial-gradient(ellipse at 82% 88%, rgba(45, 204, 165, .12), transparent 36%),
-        #0b1020;
-    }
-    .card {
-      width: min(100%, 460px);
-      padding: 42px 30px 30px;
-      text-align: center;
-      border: 1px solid rgba(164, 190, 245, .16);
-      border-radius: 26px;
-      background: rgba(19, 29, 51, .78);
-      box-shadow: 0 24px 80px rgba(0, 0, 0, .35);
-      backdrop-filter: blur(18px);
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 42px;
-      font-size: 19px;
-      font-weight: 750;
-      letter-spacing: -.5px;
-    }
-    .logo {
-      display: grid;
-      place-items: center;
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
-      color: #071326;
-      background: linear-gradient(135deg, #9bcaff, #648dff);
-      font-weight: 900;
-    }
-    .check {
-      display: grid;
-      place-items: center;
-      width: 76px;
-      height: 76px;
-      margin: 0 auto 25px;
-      border-radius: 50%;
-      color: #43dfaa;
-      background: rgba(67, 223, 170, .11);
-      border: 1px solid rgba(67, 223, 170, .25);
-      box-shadow: 0 0 38px rgba(67, 223, 170, .12);
-    }
-    .check svg { width: 38px; height: 38px; }
-    h1 {
-      margin: 0;
-      font-size: clamp(25px, 6vw, 31px);
-      line-height: 1.2;
-      letter-spacing: -.9px;
-    }
-    .bottom {
-      margin: 43px 0 0;
-      padding-top: 20px;
-      border-top: 1px solid rgba(164, 190, 245, .12);
-      color: #8f9db8;
-      font-size: 12px;
-    }
-    @media (max-width: 420px) {
-      .card { padding: 34px 22px 25px; }
-      .brand { margin-bottom: 36px; }
-    }
-  </style>
+  <!-- Bez zewnętrznych zasobów: skrypty, style i fonty tylko z tego serwera. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <!-- Linki z e-maili Supabase, które trafią na stronę główną, przechodzą na stronę logowania (auth/callback/). -->
+  <script src="assets/js/auth-forward.js"></script>
+  <title>LearnCode — nauka programowania w krótkich lekcjach</title>
+  <meta name="description" content="LearnCode to aplikacja na Androida do nauki programowania: krótkie lekcje, praktyka w edytorze kodu, quizy, AI Tutor i codzienna seria. Python i 11 innych języków.">
+  <meta name="theme-color" content="#0029ba">
+  <link rel="canonical" href="https://dominik676767.github.io/LearnCode/">
+  <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LearnCode">
+  <meta property="og:title" content="LearnCode — Koduj. Ćwicz. Rozwijaj się.">
+  <meta property="og:description" content="Nauka programowania w krótkich lekcjach, z praktyką w kodzie i quizem po każdym etapie.">
+  <meta property="og:url" content="https://dominik676767.github.io/LearnCode/">
+  <meta property="og:image" content="https://dominik676767.github.io/LearnCode/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/home.css">
+  <script defer src="assets/js/i18n/home.js"></script>
+  <script defer src="assets/js/samples.js"></script>
+  <script defer src="assets/js/site.js"></script>
+  <script defer src="assets/js/home.js"></script>
 </head>
-<body>
-  <main class="card">
-    <div class="brand"><span class="logo">L</span> LearnCode</div>
+<!-- data-store="soon": przycisk Google Play jest wyszarzony (nieaktywny) z dopiskiem „Wkrótce”, a link w stopce ukryty.
+     Po publikacji aplikacji w Google Play zmień na data-store="live" — przycisk stanie się aktywnym linkiem. -->
+<body class="home" data-store="soon">
+  <a class="skip-link" href="#main" data-i18n="skip">Przejdź do treści</a>
 
-    <div class="check" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none">
-        <path d="m5 12.5 4.3 4.2L19.5 6.8"
-          stroke="currentColor" stroke-width="2.2"
-          stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
+  <header class="site-header on-cobalt">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="assets/img/icon.svg" alt="" width="36" height="36">LearnCode</a>
+      <nav class="site-nav" aria-label="Główna nawigacja" data-i18n-attr="aria-label:nav.label">
+        <ul>
+          <li><a href="#nauka" data-i18n="nav.learn">Nauka</a></li>
+          <li><a href="#ai" data-i18n="nav.ai">AI</a></li>
+          <li><a href="#plany" data-i18n="nav.plans">Plany</a></li>
+          <li><a href="#pomoc" data-i18n="nav.help">Pomoc</a></li>
+        </ul>
+        <details class="lang-menu">
+          <summary>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3Z"/></svg>
+            <span data-lang-current>PL</span><span class="visually-hidden" data-i18n="lang.label">Język strony</span>
+          </summary>
+          <ul>
+            <li><a href="?lang=pl" hreflang="pl" lang="pl" data-lang="pl">Polski <span>PL</span></a></li>
+            <li><a href="?lang=en" hreflang="en" lang="en" data-lang="en">English <span>EN</span></a></li>
+            <li><a href="?lang=de" hreflang="de" lang="de" data-lang="de">Deutsch <span>DE</span></a></li>
+            <li><a href="?lang=it" hreflang="it" lang="it" data-lang="it">Italiano <span>IT</span></a></li>
+            <li><a href="?lang=fr" hreflang="fr" lang="fr" data-lang="fr">Français <span>FR</span></a></li>
+          </ul>
+        </details>
+      </nav>
     </div>
+  </header>
 
-    <h1>Pomyślnie potwierdzono adres e-mail!</h1>
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <h1 id="hero-title" class="hero-title">
+          <span data-i18n="hero.l1">Koduj.</span>
+          <span data-i18n="hero.l2">Ćwicz.</span>
+          <span data-i18n="hero.l3">Rozwijaj się.</span>
+        </h1>
+      </div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="hero-lead" data-i18n="hero.lead">LearnCode to aplikacja na Androida do nauki programowania: krótkie lekcje, praktyka w prawdziwym edytorze kodu i quiz po każdym etapie. Zaczynasz od Pythona, a w edytorze czeka jeszcze 11 innych języków.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold btn-store store-live" href="https://play.google.com/store/apps/details?id=org.dominik.learncode" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
+              <span data-i18n="cta.play">Pobierz z Google Play</span>
+            </a>
+            <span class="btn btn-store btn-disabled store-soon" role="link" aria-disabled="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
+              <span data-i18n="cta.play">Pobierz z Google Play</span>
+              <span class="soon-pill" data-i18n="cta.pill">Wkrótce</span>
+            </span>
+            <a class="hero-link" href="#nauka" data-i18n="cta.how">Zobacz, jak wygląda nauka</a>
+          </div>
+          <p class="store-note" data-i18n="cta.soon">Aplikacja nie jest jeszcze dostępna w Google Play.</p>
+        </div>
 
-    <p class="bottom">Możesz wrócić do aplikacji.</p>
+        <figure class="editor" id="edytor" aria-labelledby="editor-caption">
+          <div class="editor-bar">
+            <div class="editor-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="editor-tabs" role="tablist" aria-label="Języki programowania" data-i18n-attr="aria-label:editor.tabs">
+              <button class="editor-tab" type="button" role="tab" aria-selected="true" aria-controls="editor-code" id="tab-welcome">main.py</button>
+            </div>
+          </div>
+          <pre class="editor-code" id="editor-code" role="tabpanel" aria-labelledby="tab-welcome" tabindex="0"><code><span class="ln"></span><span class="t-com"># Twój kurs Python</span>
+<span class="ln"></span><span class="t-fn">print</span>(<span class="t-str">"Koduj. Ćwicz. Rozwijaj się."</span>)</code></pre>
+          <div class="console">
+            <div class="console-head">
+              <span class="console-title" data-ui="output">Wynik</span>
+              <button class="btn btn-gold btn-run" type="button" id="run" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+                <span data-ui="run">Sprawdź kod</span>
+              </button>
+            </div>
+            <div class="console-body" id="console" aria-live="polite">
+              <p class="c-muted" data-ui="placeholder">Wynik uruchomienia kodu pojawi się tutaj.</p>
+            </div>
+          </div>
+          <figcaption id="editor-caption" class="editor-caption" data-i18n="editor.caption">Przykłady z edytora w aplikacji. Ta strona nigdzie nie wysyła kodu.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="learn" id="nauka" aria-labelledby="learn-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="learn-title" data-i18n="learn.title">Jedna lekcja, cztery kroki</h2>
+          <p data-i18n="learn.intro">Każdy etap kursu ma ten sam rytm, więc zawsze wiesz, co dalej. Kurs prowadzi Cię po ścieżce nauki rozdział po rozdziale, a postępy zapisują się na Twoim koncie.</p>
+        </div>
+        <ol class="path">
+          <li>
+            <h3 data-i18n="learn.s1.t">Czytasz krótką lekcję</h3>
+            <p data-i18n="learn.s1.d">Jedno zagadnienie naraz, z przykładami kodu. Wystarczy kilka minut.</p>
+          </li>
+          <li>
+            <h3 data-i18n="learn.s2.t">Piszesz i uruchamiasz kod</h3>
+            <p data-i18n="learn.s2.d">Edytor koloruje składnię i uruchamia program w bezpiecznym środowisku. Wynik widzisz od razu w konsoli.</p>
+          </li>
+          <li>
+            <h3 data-i18n="learn.s3.t">Rozwiązujesz quiz</h3>
+            <p data-i18n="learn.s3.d">Przewidujesz wynik programu, szukasz błędów, uzupełniasz kod i robisz zadania praktyczne sprawdzane automatycznie.</p>
+          </li>
+          <li>
+            <h3 data-i18n="learn.s4.t">Zdobywasz XP i klejnoty</h3>
+            <p data-i18n="learn.s4.d">Ukończona lekcja odblokowuje następną i wydłuża Twoją serię nauki.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="ai" id="ai" aria-labelledby="ai-title">
+      <div class="wrap ai-grid">
+        <div class="ai-copy">
+          <h2 id="ai-title" data-i18n="ai.title">Pomoc AI, kiedy utkniesz</h2>
+          <p class="section-lead" data-i18n="ai.lead">Trzy narzędzia, które korzystają z Twoich lekcji i quizów, żeby podpowiedzieć, co dalej.</p>
+          <dl class="feature-list">
+            <div>
+              <dt data-i18n="ai.tutor.t">AI Tutor</dt>
+              <dd data-i18n="ai.tutor.d">Osobisty nauczyciel programowania. Wyjaśnia kod krok po kroku, pomaga znaleźć błąd i proponuje ćwiczenia. Dostępny w planie Pro+.</dd>
+            </div>
+            <div>
+              <dt data-i18n="ai.progress.t">Postępy AI</dt>
+              <dd data-i18n="ai.progress.d">Ocenia Twój poziom, wskazuje mocne i słabe strony i układa plan nauki na kolejne dni. Kolejna analiza pokazuje, co się zmieniło.</dd>
+            </div>
+            <div>
+              <dt data-i18n="ai.quiz.t">AI Quiz</dt>
+              <dd data-i18n="ai.quiz.d">Tworzy quiz z tematu, który wybierzesz, na przykład pętli for i while w Pythonie.</dd>
+            </div>
+          </dl>
+          <p class="fine" data-i18n="ai.fine">Limity wiadomości, analiz i quizów zależą od planu. Do dostawcy AI nie trafia Twój adres e-mail ani pseudonim.</p>
+        </div>
+        <div class="tutor" aria-labelledby="tutor-title">
+          <div class="tutor-head">
+            <img src="assets/img/icon.svg" alt="" width="32" height="32">
+            <p id="tutor-title">AI Tutor</p>
+          </div>
+          <p class="tutor-hint" data-i18n="ai.ask">Na początek możesz zapytać:</p>
+          <ul class="prompts">
+            <li data-i18n="ai.p1">Wyjaśnij mi rekurencję na prostym przykładzie</li>
+            <li data-i18n="ai.p2">Co oznacza błąd IndexError: list index out of range?</li>
+            <li data-i18n="ai.p3">Daj mi krótkie ćwiczenie z pętli for</li>
+          </ul>
+          <div class="tutor-input" aria-hidden="true">
+            <span data-i18n="ai.input">Zadaj pytanie o programowanie…</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="habits" id="motywacja" aria-labelledby="habits-title">
+      <div class="wrap habits-grid">
+        <div class="streak" aria-labelledby="streak-label">
+          <p class="streak-count"><strong>12</strong> <span id="streak-label" data-i18n="habits.streak">dni z rzędu</span></p>
+          <ol class="streak-week">
+            <li class="day-gold"><span data-i18n="d1">Pn</span></li>
+            <li class="day-gold"><span data-i18n="d2">Wt</span></li>
+            <li class="day-freeze"><span data-i18n="d3">Śr</span></li>
+            <li class="day-gold"><span data-i18n="d4">Cz</span></li>
+            <li class="day-gold"><span data-i18n="d5">Pt</span></li>
+            <li class="day-today"><span data-i18n="d6">So</span></li>
+            <li><span data-i18n="d7">Nd</span></li>
+          </ol>
+          <p class="streak-legend" data-i18n="habits.legend">Złoty dzień to dzień nauki, płatek śniegu to dzień ochroniony zamrożeniem.</p>
+        </div>
+        <div class="habits-copy">
+          <h2 id="habits-title" data-i18n="habits.title">Powód, żeby wrócić jutro</h2>
+          <ul class="habit-list">
+            <li>
+              <h3 data-i18n="habits.h1.t">Seria nauki</h3>
+              <p data-i18n="habits.h1.d">Każdy dzień z nową lekcją albo quizem wydłuża serię. Zamrożenie ochroni ją w dniu przerwy.</p>
+            </li>
+            <li>
+              <h3 data-i18n="habits.h2.t">Wyzwania dzienne</h3>
+              <p data-i18n="habits.h2.d">Nowy zestaw codziennie o północy, dopasowany do Twoich postępów. Za ukończone wyzwania dostajesz XP i klejnoty.</p>
+            </li>
+            <li>
+              <h3 data-i18n="habits.h3.t">Ranking tygodnia i miesiąca</h3>
+              <p data-i18n="habits.h3.d">Miejsca na podium dają nagrody. Jeśli wolisz uczyć się po cichu, ukryjesz się w rankingu.</p>
+            </li>
+            <li>
+              <h3 data-i18n="habits.h4.t">Osiągnięcia</h3>
+              <p data-i18n="habits.h4.d">Odznaki za tydzień i 30 dni nauki z rzędu, quiz bez błędu i ukończony kurs.</p>
+            </li>
+            <li>
+              <h3 data-i18n="habits.h5.t">Widżet i przypomnienia</h3>
+              <p data-i18n="habits.h5.d">Seria i XP na ekranie głównym telefonu oraz przypomnienie o nauce o godzinie, którą wybierzesz.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="langs" id="jezyki" aria-labelledby="langs-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="langs-title" data-i18n="langs.title">12 języków w jednym edytorze</h2>
+          <p data-i18n="langs.intro">Kurs ustawia język zadań, a w edytorze przełączasz się między językami, kiedy chcesz. Kod każdego z nich zostaje na swoim miejscu. Wybierz plik, żeby zobaczyć go w edytorze powyżej.</p>
+        </div>
+        <ul class="file-wall">
+          <li><a href="#edytor" data-sample="python">main.py<span>Python</span></a></li>
+          <li><a href="#edytor" data-sample="javascript">main.js<span>JavaScript</span></a></li>
+          <li><a href="#edytor" data-sample="typescript">main.ts<span>TypeScript</span></a></li>
+          <li><a href="#edytor" data-sample="java">Main.java<span>Java</span></a></li>
+          <li><a href="#edytor" data-sample="c">main.c<span>C</span></a></li>
+          <li><a href="#edytor" data-sample="cpp">main.cpp<span>C++</span></a></li>
+          <li><a href="#edytor" data-sample="csharp">Program.cs<span>C#</span></a></li>
+          <li><a href="#edytor" data-sample="go">main.go<span>Go</span></a></li>
+          <li><a href="#edytor" data-sample="rust">main.rs<span>Rust</span></a></li>
+          <li><a href="#edytor" data-sample="ruby">main.rb<span>Ruby</span></a></li>
+          <li><a href="#edytor" data-sample="php">main.php<span>PHP</span></a></li>
+          <li><a href="#edytor" data-sample="html_css">index.html<span>HTML + CSS</span></a></li>
+        </ul>
+        <p class="langs-ui" data-i18n="langs.ui">Aplikacja działa po polsku, angielsku, niemiecku, włosku i francusku. Język zmienisz w ustawieniach, bez ponownego uruchamiania.</p>
+      </div>
+    </section>
+
+    <section class="plans" id="plany" aria-labelledby="plans-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="plans-title" data-i18n="plans.title">Zacznij za darmo</h2>
+          <p data-i18n="plans.intro">Lekcje, quizy i edytor masz od pierwszego dnia. Pro i Pro+ zdejmują reklamy i dokładają kolejne możliwości.</p>
+        </div>
+        <div class="plan-grid">
+          <article class="plan" aria-labelledby="plan-free">
+            <h3 id="plan-free" data-i18n="plans.free.t">Darmowy</h3>
+            <p class="plan-tag" data-i18n="plans.free.tag">Na start</p>
+            <ul>
+              <li data-i18n="plans.free.1">Kursy, lekcje i quizy</li>
+              <li data-i18n="plans.free.2">Edytor kodu z konsolą</li>
+              <li data-i18n="plans.free.3">Seria, wyzwania dzienne i ranking</li>
+              <li data-i18n="plans.free.4">Bateria energii: nowa lekcja zużywa punkt, punkty odnawiają się same, powtórki są bezpłatne</li>
+              <li data-i18n="plans.free.5">Reklama czasem po ukończonej lekcji, nigdy w trakcie nauki</li>
+            </ul>
+          </article>
+          <article class="plan" aria-labelledby="plan-pro">
+            <h3 id="plan-pro">Pro</h3>
+            <p class="plan-tag" data-i18n="plans.pro.tag">Bez reklam</p>
+            <ul>
+              <li data-i18n="plans.pro.1">Wszystko z planu darmowego, bez reklam</li>
+              <li data-i18n="plans.pro.2">Większa bateria energii, która szybciej się ładuje</li>
+              <li data-i18n="plans.pro.3">Więcej klejnotów za naukę</li>
+              <li data-i18n="plans.pro.4">Dodatkowe statystyki nauki</li>
+              <li data-i18n="plans.pro.5">Więcej zamrożeń serii w miesiącu</li>
+              <li data-i18n="plans.pro.6">Dodatkowe awatary i kolory profilu</li>
+            </ul>
+          </article>
+          <article class="plan plan-top" aria-labelledby="plan-plus">
+            <h3 id="plan-plus">Pro+</h3>
+            <p class="plan-tag" data-i18n="plans.plus.tag">Z AI Tutorem</p>
+            <ul>
+              <li data-i18n="plans.plus.1">Wszystko z planu Pro</li>
+              <li data-i18n="plans.plus.2">AI Tutor</li>
+              <li data-i18n="plans.plus.3">Nielimitowana bateria energii</li>
+              <li data-i18n="plans.plus.4">Rozszerzone statystyki kursów i quizów</li>
+              <li data-i18n="plans.plus.5">Specjalne motywy aplikacji</li>
+              <li data-i18n="plans.plus.6">Najwięcej klejnotów i zamrożeń serii</li>
+            </ul>
+          </article>
+        </div>
+        <p class="fine" data-i18n="plans.fine">Aktualne ceny i okres próbny zobaczysz w aplikacji. Subskrypcje obsługuje Google Play i tam możesz je anulować w każdej chwili.</p>
+      </div>
+    </section>
+
+    <section class="help" id="pomoc" aria-labelledby="help-title">
+      <div class="wrap help-grid">
+        <div class="section-head">
+          <h2 id="help-title" data-i18n="help.title">Pomoc i dokumenty</h2>
+          <p data-i18n="help.intro">Wszystko o Twoich danych i koncie w jednym miejscu.</p>
+        </div>
+        <ul class="doc-list">
+          <li>
+            <a class="doc-link" href="polityka-prywatnosci/" data-href-lang="polityka-prywatnosci/{lang}/">
+              <strong data-i18n="help.privacy.t">Polityka prywatności</strong>
+              <span data-i18n="help.privacy.d">Jakie dane przetwarzamy, w jakim celu i jakie masz prawa.</span>
+            </a>
+            <p class="doc-langs"><span data-i18n="help.privacy.langs">Wersje językowe:</span>
+              <a href="polityka-prywatnosci/" hreflang="pl" lang="pl">Polski</a>
+              <a href="polityka-prywatnosci/en/" hreflang="en" lang="en">English</a>
+              <a href="polityka-prywatnosci/de/" hreflang="de" lang="de">Deutsch</a>
+              <a href="polityka-prywatnosci/it/" hreflang="it" lang="it">Italiano</a>
+              <a href="polityka-prywatnosci/fr/" hreflang="fr" lang="fr">Français</a>
+            </p>
+          </li>
+          <li>
+            <a class="doc-link" href="usun-konto/" data-href-lang="usun-konto/?lang={lang}">
+              <strong data-i18n="help.delete.t">Usuwanie konta</strong>
+              <span data-i18n="help.delete.d">Jak usunąć konto w aplikacji, jakie dane są usuwane i co zrobić bez dostępu do aplikacji.</span>
+            </a>
+          </li>
+          <li>
+            <div class="doc-link is-static">
+              <strong data-i18n="help.bug.t">Zgłoś błąd</strong>
+              <span data-i18n="help.bug.d">W aplikacji otwórz Ustawienia → Plan i pomoc → Zgłoś błąd albo mocno potrząśnij telefonem. Za potwierdzony błąd możesz dostać klejnoty.</span>
+            </div>
+          </li>
+          <li>
+            <a class="doc-link" href="mailto:learncode.support@gmail.com">
+              <strong data-i18n="help.contact.t">Kontakt</strong>
+              <span data-i18n="help.contact.d">Pytania o aplikację i konto: learncode.support@gmail.com. Sprawy danych osobowych: learncode.privacy@gmail.com.</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="./"><img src="assets/img/icon.svg" alt="" width="36" height="36">LearnCode</a>
+          <p data-i18n="footer.about">Aplikacja na Androida do nauki programowania w krótkich lekcjach.</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="polityka-prywatnosci/" data-href-lang="polityka-prywatnosci/{lang}/" data-i18n="help.privacy.t">Polityka prywatności</a></li>
+          <li><a href="usun-konto/" data-href-lang="usun-konto/?lang={lang}" data-i18n="help.delete.t">Usuwanie konta</a></li>
+          <li class="store-live"><a href="https://play.google.com/store/apps/details?id=org.dominik.learncode" rel="noopener">Google Play</a></li>
+          <li><a href="mailto:learncode.support@gmail.com">learncode.support@gmail.com</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 LearnCode</p>
+        <p data-i18n="footer.nocookies">Ta strona nie używa plików cookies ani narzędzi analitycznych.</p>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

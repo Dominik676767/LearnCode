@@ -1,0 +1,80 @@
+/* Strony z dokumentami: polityka prywatności (generowana z Markdown) i usuwanie konta. Wymaga site.css. */
+
+.doc-page main { outline: none; }
+.doc-main { padding-bottom: clamp(4rem, 8vw, 6rem); }
+
+/* ---------- Polityka prywatności: spis treści + treść ---------- */
+.policy-layout {
+  display: grid; grid-template-columns: 17.5rem minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start; padding-block: clamp(2rem, 5vw, 3.5rem) clamp(4rem, 8vw, 6rem);
+}
+.toc { position: sticky; top: 1.25rem; max-height: calc(100vh - 2.5rem); overflow: auto; font-size: .93rem; }
+.toc details { border-left: 3px solid var(--cobalt); padding-left: 1rem; }
+.toc summary { cursor: pointer; font-weight: 700; padding: .2rem 0 .6rem; list-style: none; }
+.toc summary::-webkit-details-marker { display: none; }
+.toc summary::after { content: " +"; color: var(--ink-3); font-weight: 500; }
+.toc details[open] summary::after { content: " −"; }
+.toc ol { margin: 0; padding: 0; list-style: none; }
+.toc li a {
+  display: block; padding: .3rem .5rem .3rem 0; color: var(--ink-2); text-decoration: none; line-height: 1.35;
+}
+.toc li a:hover { color: var(--cobalt); text-decoration: underline; }
+
+.policy { max-width: 46rem; }
+.policy h1 {
+  margin: 0 0 1.25rem; font-size: var(--step-3); line-height: 1.02; letter-spacing: -.025em; font-weight: 720;
+  font-stretch: 86%; font-variation-settings: "opsz" 72;
+}
+.policy > ul:first-of-type { padding: 1rem 1.2rem 1rem 2.4rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-m); }
+.policy section { scroll-margin-top: 1rem; }
+.policy h2 { padding-top: 2.25rem; margin-top: 2.25rem; border-top: 1px solid var(--line); position: relative; }
+.policy section:first-of-type h2 { border-top: 0; margin-top: 1rem; }
+.policy h2, .policy h3 { position: relative; scroll-margin-top: 1rem; }
+.anchor { position: absolute; left: -1.2rem; width: 1rem; color: var(--ink-3); text-decoration: none; opacity: 0; font-weight: 400; }
+.policy h2 .anchor { top: 2.25rem; }
+h2:hover .anchor, h3:hover .anchor, .anchor:focus-visible { opacity: 1; }
+.back { margin: 1rem 0 0; font-size: .85rem; }
+.back a { color: var(--ink-3); text-decoration: none; }
+.back a:hover { color: var(--cobalt); text-decoration: underline; }
+
+.table-wrap { overflow-x: auto; margin: 0 0 1.25rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.policy table { border-collapse: collapse; width: 100%; min-width: 34rem; font-size: .93rem; }
+.policy th, .policy td { text-align: left; vertical-align: top; padding: .65rem .8rem; border-bottom: 1px solid var(--line); }
+.policy th { background: #e9edfb; font-weight: 650; }
+.policy tr:last-child td { border-bottom: 0; }
+.policy td:first-child { font-weight: 550; }
+
+mark.verify {
+  background: #e9e6fb; color: #3b2f86; outline: 1px dotted #3b2f86; border-radius: 6px; padding: .05rem .35rem;
+  font-weight: 600; box-decoration-break: clone; -webkit-box-decoration-break: clone;
+}
+.admin-note {
+  margin: 0 0 1.75rem; padding: 1rem 1.2rem .3rem; border-radius: var(--radius-m);
+  background: #fff4d6; color: #4d3604; border: 1px solid #d39b19; border-left-width: 6px;
+}
+.admin-note p { margin-bottom: .7rem; }
+.admin-note mark { outline: 0; }
+
+@media (max-width: 64rem) {
+  .policy-layout { grid-template-columns: minmax(0, 1fr); }
+  .toc { position: static; max-height: none; }
+}
+@media (max-width: 40rem) {
+  /* Telefon: każdy wiersz tabeli jako karta z etykietami kolumn (bez przewijania w bok). */
+  .table-wrap { overflow: visible; border: 0; border-radius: 0; background: none; }
+  .policy table { min-width: 0; font-size: .95rem; }
+  .policy thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .policy table, .policy tbody, .policy tr, .policy td { display: block; width: 100%; }
+  .policy tr { border: 1px solid var(--line); border-radius: 12px; margin: 0 0 .75rem; padding: .35rem .2rem; background: var(--surface); }
+  .policy td { border: 0; padding: .35rem .7rem; }
+  .policy td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 650; color: var(--ink-3); margin-bottom: .1rem; }
+  .anchor { display: none; }
+}
+@media print {
+  .toc, .back, .anchor { display: none !important; }
+  .policy-layout { display: block; padding: 0; }
+  .table-wrap { overflow: visible; border: 0; }
+  .policy table { min-width: 0; }
+  .policy h2 { break-after: avoid; }
+  .policy tr, .policy li { break-inside: avoid; }
+}
