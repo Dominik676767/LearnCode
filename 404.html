@@ -3,29 +3,98 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <!-- Strona jest samowystarczalna (style i skrypt w pliku, ikona jako SVG), bo GitHub Pages pokazuje ją pod dowolnym
+       nieistniejącym adresem i na dowolnej głębokości. Linki są pełnymi adresami, więc działają też po otwarciu
+       pliku z dysku. Fonty witryny wczytują się, gdy strona działa na GitHub Pages; w innym razie — fonty systemowe. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src https://dominik676767.github.io; img-src data:; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0029ba">
   <title>Nie ma takiej strony — LearnCode</title>
-  <!-- GitHub Pages pokazuje ten plik dla każdego nieistniejącego adresu, więc ścieżki są bezwzględne (/LearnCode/…). -->
-  <link rel="icon" href="/LearnCode/assets/img/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/LearnCode/assets/css/site.css">
-  <link rel="stylesheet" href="/LearnCode/assets/css/404.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1254 1254'%3E%3Crect width='1254' height='1254' rx='255' fill='%230029BA'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='92' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M430 470 205 622 430 775M824 470 1049 622 824 775M725 390 545 870'/%3E%3C/g%3E%3C/svg%3E">
+  <style>
+    @font-face { font-family: "Bricolage Grotesque"; font-weight: 200 800; font-stretch: 75% 100%; font-display: swap;
+      src: url("https://dominik676767.github.io/LearnCode/assets/fonts/bricolage-latin-ext.woff2") format("woff2");
+      unicode-range: U+0100-02BA, U+1E00-1E9F, U+2C60-2C7F, U+A720-A7FF; }
+    @font-face { font-family: "Bricolage Grotesque"; font-weight: 200 800; font-stretch: 75% 100%; font-display: swap;
+      src: url("https://dominik676767.github.io/LearnCode/assets/fonts/bricolage-latin.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122; }
+    @font-face { font-family: "Cousine"; font-weight: 400; font-display: swap;
+      src: url("https://dominik676767.github.io/LearnCode/assets/fonts/cousine-latin.woff2") format("woff2"); }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 2rem clamp(1.25rem, 4vw, 2.5rem);
+      background: #0029ba; color: #fff; line-height: 1.55; -webkit-font-smoothing: antialiased;
+      font-family: "Bricolage Grotesque", "Segoe UI", system-ui, -apple-system, Roboto, "Noto Sans", sans-serif;
+    }
+    main { width: min(100%, 38rem); }
+    a { color: #fff; text-underline-offset: .18em; }
+    a:focus-visible { outline: 3px solid #ffc23d; outline-offset: 3px; border-radius: 6px; }
+    .brand { display: inline-flex; align-items: center; gap: .65rem; margin-bottom: 2.5rem; text-decoration: none;
+      font-weight: 720; font-size: 1.25rem; letter-spacing: -.02em; }
+    .brand svg { width: 2.25rem; height: 2.25rem; border-radius: 9px; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .35); }
+    pre { margin: 0 0 2rem; padding: 1.1rem 1.25rem; border-radius: 16px; background: #07103f; color: #e8ecff;
+      font: 400 .92rem/1.7 "Cousine", ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .muted { color: #7f8cc4; } .str { color: #ffd27a; } .fn { color: #6be6b0; } .err { color: #ff9f8a; }
+    h1 { margin: 0 0 .75rem; font-size: clamp(2.1rem, 1.4rem + 3vw, 3.4rem); line-height: 1.02; letter-spacing: -.025em;
+      font-weight: 720; font-stretch: 86%; text-wrap: balance; }
+    p { margin: 0 0 .5rem; color: #e3e9ff; font-size: 1.1rem; }
+    ul { list-style: none; margin: 2rem 0 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; }
+    .btn { display: inline-flex; align-items: center; min-height: 3rem; padding: .75rem 1.35rem; border-radius: 14px;
+      background: #ffc23d; color: #2a1d00; font-weight: 650; text-decoration: none; }
+    .btn:hover { background: #ffd062; }
+    ul a:not(.btn) { font-weight: 550; }
+  </style>
 </head>
-<body class="not-found">
-  <main class="nf">
-    <a class="brand" href="/LearnCode/"><img src="/LearnCode/assets/img/icon.svg" alt="" width="36" height="36">LearnCode</a>
-    <pre class="nf-code" aria-hidden="true"><span class="nf-muted">&gt;&gt;&gt;</span> open("<span class="nf-path">ta-strona</span>")
-<span class="nf-err">FileNotFoundError: 404</span></pre>
-    <h1>Nie ma takiej strony</h1>
-    <p>Adres mógł się zmienić albo zawiera literówkę.</p>
-    <p lang="en" class="nf-en">This page doesn't exist. The address may have changed or contain a typo.</p>
-    <ul class="nf-links">
-      <li><a class="btn btn-gold" href="/LearnCode/">Strona główna <span lang="en">/ Home</span></a></li>
-      <li><a href="/LearnCode/polityka-prywatnosci/">Polityka prywatności</a> <span class="nf-sep">/</span> <a href="/LearnCode/polityka-prywatnosci/en/" lang="en">Privacy policy</a></li>
-      <li><a href="/LearnCode/usun-konto/">Usuwanie konta</a> <span class="nf-sep">/</span> <a href="/LearnCode/usun-konto/?lang=en" lang="en">Account deletion</a></li>
+<body>
+  <main>
+    <a class="brand" href="https://dominik676767.github.io/LearnCode/" data-home>
+      <svg viewBox="0 0 1254 1254" aria-hidden="true"><rect width="1254" height="1254" rx="255" fill="#0029BA"/><g fill="none" stroke="#fff" stroke-width="92" stroke-linecap="round" stroke-linejoin="round"><path d="M430 470 205 622 430 775M824 470 1049 622 824 775M725 390 545 870"/></g></svg>
+      LearnCode
+    </a>
+    <pre aria-hidden="true"><span class="muted">&gt;&gt;&gt;</span> <span class="fn">open</span>(<span class="str">"<span id="path">/LearnCode/ta-strona</span>"</span>)
+<span class="err">FileNotFoundError</span>: [Errno 2] No such file or directory: <span class="str">'<span id="path2">/LearnCode/ta-strona</span>'</span></pre>
+    <h1 id="t">Nie ma takiej strony</h1>
+    <p id="d">Adres mógł się zmienić albo zawiera literówkę. Sprawdź go albo przejdź na jedną ze stron poniżej.</p>
+    <ul>
+      <li><a class="btn" id="home" href="https://dominik676767.github.io/LearnCode/">Strona główna</a></li>
+      <li><a id="privacy" href="https://dominik676767.github.io/LearnCode/polityka-prywatnosci/">Polityka prywatności</a></li>
+      <li><a id="delete" href="https://dominik676767.github.io/LearnCode/usun-konto/">Usuwanie konta</a></li>
     </ul>
   </main>
+  <script>
+    (function () {
+      "use strict";
+      var BASE = "https://dominik676767.github.io/LearnCode/";
+      var T = {
+        en: ["Page not found", "The page doesn't exist", "The address may have changed or contain a typo. Check it or go to one of the pages below.", "Home page", "Privacy policy", "Account deletion"],
+        de: ["Seite nicht gefunden", "Diese Seite gibt es nicht", "Die Adresse hat sich vielleicht geändert oder enthält einen Tippfehler. Prüfe sie oder öffne eine der Seiten unten.", "Startseite", "Datenschutzerklärung", "Konto löschen"],
+        it: ["Pagina non trovata", "Questa pagina non esiste", "L'indirizzo potrebbe essere cambiato o contenere un errore di battitura. Controllalo o vai a una delle pagine qui sotto.", "Pagina iniziale", "Informativa sulla privacy", "Eliminazione dell'account"],
+        fr: ["Page introuvable", "Cette page n'existe pas", "L'adresse a peut-être changé ou contient une faute de frappe. Vérifie-la ou va sur l'une des pages ci-dessous.", "Page d'accueil", "Politique de confidentialité", "Suppression du compte"]
+      };
+      // Prawdziwy adres, którego nie ma (tylko tekst — bez wstawiania HTML).
+      var path = decodeURIComponent(location.pathname || "/");
+      if (location.protocol === "file:") path = "/LearnCode/ta-strona";
+      document.getElementById("path").textContent = path;
+      document.getElementById("path2").textContent = path;
+      // Język: ?lang=… albo język przeglądarki; domyślnie polski.
+      var q = /[?&]lang=([a-z]{2})/.exec(location.search);
+      var lang = q ? q[1] : String((navigator.languages && navigator.languages[0]) || navigator.language || "pl").slice(0, 2).toLowerCase();
+      var t = T[lang];
+      if (!t) return;
+      document.documentElement.lang = lang;
+      document.title = t[0] + " — LearnCode";
+      document.getElementById("t").textContent = t[1];
+      document.getElementById("d").textContent = t[2];
+      document.getElementById("home").textContent = t[3];
+      document.getElementById("privacy").textContent = t[4];
+      document.getElementById("delete").textContent = t[5];
+      document.getElementById("home").href = BASE + "?lang=" + lang;
+      document.querySelector("[data-home]").href = BASE + "?lang=" + lang;
+      document.getElementById("privacy").href = BASE + "polityka-prywatnosci/" + lang + "/";
+      document.getElementById("delete").href = BASE + "usun-konto/?lang=" + lang;
+    })();
+  </script>
 </body>
 </html>
