@@ -85,7 +85,7 @@
       <h1>Datenschutzerklärung der App LearnCode</h1>
 <ul>
 <li><strong>Gültig ab:</strong> 12.12.2026</li>
-<li><strong>Zuletzt aktualisiert:</strong> 16.12.2026</li>
+<li><strong>Zuletzt aktualisiert:</strong> 20.12.2026</li>
 <li><strong>Geltungsbereich:</strong> die App LearnCode (Version 2.5.5 und neuer), insbesondere die über Google Play angebotene Android-Version, sowie die Webseiten von LearnCode (Startseite, Rückkehrseite nach der Anmeldung, Seite zur Kontolöschung und diese Datenschutzerklärung).</li>
 </ul>
 <p>Diese Datenschutzerklärung erläutert, welche personenbezogenen Daten wir verarbeiten, wenn Sie LearnCode nutzen – eine App zum Programmierenlernen mit Lektionen, Quizzen, Programmieraufgaben und Funktionen der künstlichen Intelligenz –, zu welchen Zwecken, auf welcher Rechtsgrundlage, an wen wir sie weitergeben, wie lange wir sie speichern und welche Rechte Sie haben. Wir wenden die Verordnung (EU) 2016/679 des Europäischen Parlaments und des Rates (Datenschutz-Grundverordnung, DSGVO) an.</p>
@@ -111,7 +111,7 @@
 <li>Code, den Sie ausführen, wird vom externen Dienst OnlineCompiler ausgeführt.</li>
 <li>Zahlungen wickelt Google Play ab – Ihre Kartendaten sehen wir nicht.</li>
 <li>Im kostenlosen Tarif können unter Android Anzeigen von Google AdMob eingeblendet werden.</li>
-<li>Sie können Ihr Konto in der App löschen. Die Kontodaten löschen wir spätestens 30 Tage nach dem Antrag.</li>
+<li>Sie können Ihr Konto in der App löschen – wir löschen es sofort zusammen mit den Daten (Ausnahmen und weitere Wege: Abschnitt 21).</li>
 <li>Wir verkaufen Ihre personenbezogenen Daten nicht.</li>
 </ul>
 <p class="back"><a href="#toc">↑ Zurück zum Inhaltsverzeichnis</a></p>
@@ -244,7 +244,7 @@
 <section id="s5" aria-labelledby="h-s5">
 <h2 id="h-s5"><a class="anchor" href="#s5" aria-hidden="true">#</a>5. Konto und Anmeldung</h2>
 <ul>
-<li><strong>Registrierung per E-Mail:</strong> Das Konto wird vom Authentifizierungsdienst Supabase Auth angelegt. Ihr Passwort übermitteln wir bei Registrierung und Anmeldung an diesen Dienst; die App speichert es nicht auf dem Gerät. Supabase Auth versendet E-Mails zur Bestätigung Ihrer Adresse und zum Zurücksetzen des Passworts.</li>
+<li><strong>Registrierung per E-Mail:</strong> Das Konto wird vom Authentifizierungsdienst Supabase Auth angelegt. Ihr Passwort übermitteln wir bei Registrierung und Anmeldung an diesen Dienst; die App speichert es nicht auf dem Gerät. E-Mails zur Bestätigung Ihrer Adresse und zum Zurücksetzen des Passworts versendet Supabase Auth über den Dienst Resend (Abschnitt 17).</li>
 <li><strong>Anmeldung mit Google, GitHub oder Discord:</strong> Die Anmeldung erfolgt im Browser auf der Seite des gewählten Anbieters (abgesichert mit PKCE). Der Anbieter übermittelt an Supabase Auth grundlegende Kontodaten – in der Regel die E-Mail-Adresse und die Kontokennung beim Anbieter, je nach Anbieter auch den Namen und die Adresse des Profilbilds. Ihr Passwort für das Konto beim Anbieter erhalten wir nicht. Nach der Anmeldung übergibt die Rückkehrseite von LearnCode einen einmaligen Anmeldecode an die App.</li>
 <li><strong>Verknüpfte Konten:</strong> In der App können Sie mehrere Anmeldemethoden mit einem Konto verknüpfen.</li>
 <li><strong>Sitzung:</strong> Nach der Anmeldung speichert die App Sitzungstoken auf dem Gerät. Unter Android werden sie mit einem im Android Keystore gespeicherten Schlüssel verschlüsselt.</li>
@@ -333,7 +333,7 @@
 <ul>
 <li><strong>Lernerinnerungen:</strong> Die tägliche Erinnerung zur gewählten Uhrzeit wird lokal auf Ihrem Gerät geplant; dafür werden keine Daten an den Server gesendet.</li>
 <li><strong>Push-Benachrichtigungen (Android):</strong> Nach der Anmeldung und dem Aktivieren von Benachrichtigungen registriert die App das Gerät bei Firebase Cloud Messaging (Google) und speichert in unserer Datenbank das Benachrichtigungstoken, eine zufällige Installationskennung, Plattform, Sprache und App-Version. Wir senden: Ankündigungen des Teams, Hinweise auf Antworten zu Ihren Meldungen, Benachrichtigungen über neue Follower (höchstens eine alle 12 Stunden, zu einem Zähler zusammengefasst), über freigeschaltete Erfolge mit Belohnung (höchstens eine pro Tag) und über Belohnungen für Ranglistenplätze (eine pro Zeitraum). Benachrichtigungen über Follower, Erfolge und die Rangliste gibt es insgesamt höchstens 3 pro Tag; sie enthalten nur Zahlen – ohne Namen anderer Nutzer.</li>
-<li><strong>Steuerung:</strong> Benachrichtigungen über Follower sowie über Belohnungen und die Rangliste schalten Sie in den Einstellungen aus, alle Benachrichtigungen in den Systemeinstellungen von Android. Die Abmeldung meldet das Gerät ab, und ein Antrag auf Kontolöschung entfernt die Geräteregistrierungen sofort.</li>
+<li><strong>Steuerung:</strong> Benachrichtigungen über Follower sowie über Belohnungen und die Rangliste schalten Sie in den Einstellungen aus, alle Benachrichtigungen in den Systemeinstellungen von Android. Die Abmeldung meldet das Gerät ab, und die Löschung des Kontos entfernt die Geräteregistrierungen sofort.</li>
 <li>Für die Zustellung verarbeitet Google das Gerätetoken und den Inhalt der Benachrichtigung; Firebase kann dabei eine eigene Installationskennung verwenden.</li>
 </ul>
 <p class="back"><a href="#toc">↑ Zurück zum Inhaltsverzeichnis</a></p>
@@ -398,7 +398,12 @@
 <tbody>
 <tr>
 <td data-label="Empfänger">Supabase, Inc.</td>
-<td data-label="Umfang und Zweck">Datenbank, Authentifizierung (Supabase Auth), Serverfunktionen (Edge Functions), Versand von Authentifizierungs-E-Mails</td>
+<td data-label="Umfang und Zweck">Datenbank, Authentifizierung (Supabase Auth, einschließlich der Beauftragung des Versands von Authentifizierungs-E-Mails), Serverfunktionen (Edge Functions)</td>
+<td data-label="Rolle">Auftragsverarbeiter</td>
+</tr>
+<tr>
+<td data-label="Empfänger">Resend, Inc.</td>
+<td data-label="Umfang und Zweck">Versand von Authentifizierungs-E-Mails (Bestätigung der Adresse, Zurücksetzen des Passworts): E-Mail-Adresse des Empfängers, Nachrichteninhalt mit einem einmaligen Link oder Code, technische Zustelldaten (Abschnitt 5)</td>
 <td data-label="Rolle">Auftragsverarbeiter</td>
 </tr>
 <tr>
@@ -453,7 +458,7 @@
 </section>
 <section id="s18" aria-labelledby="h-s18">
 <h2 id="h-s18"><a class="anchor" href="#s18" aria-hidden="true">#</a>18. Übermittlung von Daten außerhalb des Europäischen Wirtschaftsraums</h2>
-<p>Einige Anbieter (u. a. OpenAI, Google, Cloudflare, GitHub, Discord und je nach Konfiguration auch Supabase und OnlineCompiler) verarbeiten Daten in den Vereinigten Staaten oder anderen Ländern außerhalb des EWR. In diesen Fällen stützt sich die Übermittlung auf einen Angemessenheitsbeschluss der Europäischen Kommission (z. B. den EU-US Data Privacy Framework – für zertifizierte Unternehmen) oder auf von der Europäischen Kommission genehmigte Standardvertragsklauseln (Art. 46 Abs. 2 lit. c DSGVO). Informationen über die angewandten Garantien erhalten Sie auf Anfrage an die Adresse aus Abschnitt 1.</p>
+<p>Einige Anbieter (u. a. OpenAI, Google, Cloudflare, GitHub, Discord und je nach Konfiguration auch Supabase, Resend und OnlineCompiler) verarbeiten Daten in den Vereinigten Staaten oder anderen Ländern außerhalb des EWR. In diesen Fällen stützt sich die Übermittlung auf einen Angemessenheitsbeschluss der Europäischen Kommission (z. B. den EU-US Data Privacy Framework – für zertifizierte Unternehmen) oder auf von der Europäischen Kommission genehmigte Standardvertragsklauseln (Art. 46 Abs. 2 lit. c DSGVO). Informationen über die angewandten Garantien erhalten Sie auf Anfrage an die Adresse aus Abschnitt 1.</p>
 <p class="back"><a href="#toc">↑ Zurück zum Inhaltsverzeichnis</a></p>
 </section>
 <section id="s19" aria-labelledby="h-s19">
@@ -468,7 +473,7 @@
 <tbody>
 <tr>
 <td data-label="Daten">Konto, Profil, Lerndaten, Edelsteine, Folgebeziehungen, Einstellungen</td>
-<td data-label="Speicherdauer">bis zur Löschung des Kontos; nach einem Löschantrag – spätestens 30 Tage (Abschnitt 21)</td>
+<td data-label="Speicherdauer">bis zur Löschung des Kontos (wir löschen es sofort nach der Bestätigung – Abschnitt 21)</td>
 </tr>
 <tr>
 <td data-label="Daten">Gespräche mit dem AI Tutor, Berichte des AI Progress Analyzer, Quizze des AI Quiz Generator</td>
@@ -488,7 +493,7 @@
 </tr>
 <tr>
 <td data-label="Daten">Geräteregistrierungen für Push-Benachrichtigungen</td>
-<td data-label="Speicherdauer">bis zur Abmeldung, zu einem Antrag auf Kontolöschung oder bis zur Ungültigkeit des Tokens</td>
+<td data-label="Speicherdauer">bis zur Abmeldung, zur Löschung des Kontos oder bis zur Ungültigkeit des Tokens</td>
 </tr>
 <tr>
 <td data-label="Daten">Benachrichtigungswarteschlange und Zustellstatus</td>
@@ -500,7 +505,7 @@
 </tr>
 <tr>
 <td data-label="Daten">Einträge im Aktivitätsprotokoll des Teams zu Ihrem Konto</td>
-<td data-label="Speicherdauer">bis zur Löschung des Kontos (spätestens 30 Tage nach dem Antrag)</td>
+<td data-label="Speicherdauer">bis zur Löschung des Kontos; danach ohne Verbindung zum Konto – höchstens 30 Tage</td>
 </tr>
 <tr>
 <td data-label="Daten">Kaufdaten (Token, Produkt, Status, Daten)</td>
@@ -511,7 +516,7 @@
 <td data-label="Speicherdauer">bis zum Überschreiben der Sicherung</td>
 </tr>
 <tr>
-<td data-label="Daten">Technische Protokolle der Infrastrukturanbieter (z. B. IP-Adressen)</td>
+<td data-label="Daten">Technische Protokolle der Infrastrukturanbieter (z. B. IP-Adressen, Zustellprotokolle von E-Mails)</td>
 <td data-label="Speicherdauer">nach den Regeln der Anbieter</td>
 </tr>
 <tr>
@@ -542,9 +547,9 @@
 <h2 id="h-s21"><a class="anchor" href="#s21" aria-hidden="true">#</a>21. Löschung des Kontos und der Daten</h2>
 <ul>
 <li><strong>In der App:</strong> Profil → Bereich „Konto“ → „Konto löschen“ und bestätigen.</li>
-<li><strong>Ohne Zugriff auf die App:</strong> Nutzen Sie die Seite <a href="https://dominik676767.github.io/LearnCode/usun-konto/">https://dominik676767.github.io/LearnCode/usun-konto/</a> oder schreiben Sie von der Ihrem Konto zugeordneten Adresse an die E-Mail-Adresse aus Abschnitt 1.</li>
-<li><strong>Sofort nach dem Antrag:</strong> Das Konto wird gesperrt (Anmeldung und alle Vorgänge), das Profil anonymisiert und aus der Rangliste entfernt, und wir löschen die Geräteregistrierungen für Benachrichtigungen sowie die Folgebeziehungen.</li>
-<li><strong>Spätestens nach 30 Tagen:</strong> Das Konto und die damit verbundenen Daten (Profil, Fortschritt, Ergebnisse, Edelsteine, Abonnements in unserer Datenbank, KI-Gespräche, Meldungen, Protokolleinträge zum Konto) werden durch eine täglich laufende automatische Aufgabe endgültig gelöscht.</li>
+<li><strong>Ohne Zugriff auf die App:</strong> Nutzen Sie die Seite <a href="https://learncode.com.pl/usun-konto/">https://learncode.com.pl/usun-konto/</a> oder schreiben Sie von der Ihrem Konto zugeordneten Adresse an die E-Mail-Adresse aus Abschnitt 1. Sobald wir bestätigt haben, dass das Konto Ihnen gehört, löschen wir es unverzüglich, spätestens innerhalb von 30 Tagen.</li>
+<li><strong>Sofort nach der Bestätigung:</strong> Das Konto und die damit verbundenen Daten (Profil, Fortschritt, Ergebnisse, Edelsteine, Folgebeziehungen, Abonnements in unserer Datenbank, KI-Gespräche, Meldungen und Feedback, Geräteregistrierungen für Benachrichtigungen) werden endgültig gelöscht, und die Sitzungen auf allen Geräten funktionieren nicht mehr. Die E-Mail-Adresse können Sie sofort für ein neues Konto verwenden. Ein gelöschtes Konto kann nicht wiederhergestellt werden.</li>
+<li><strong>Spätestens nach 30 Tagen:</strong> Einträge im Aktivitätsprotokoll des Teams zum Konto verlieren sofort die Verbindung zum Konto, und eine täglich laufende automatische Aufgabe löscht sie spätestens nach 30 Tagen. Sie dienen nur der Sicherheit und der Nachvollziehbarkeit der Handlungen des Teams.</li>
 <li><strong>Ausnahmen:</strong> Kaufdaten und technische Protokolle der KI-Aufrufe verbleiben ohne Bezug zum Konto (Abschnitt 19); Daten können bis zum Überschreiben in Datensicherungen verbleiben; von Google (Google Play, AdMob, Firebase) und OpenAI verarbeitete Daten unterliegen deren Regeln; Daten auf dem Gerät löschen Sie durch Deinstallation der App.</li>
 <li><strong>Abonnement:</strong> Das Löschen des Kontos kündigt kein Abonnement bei Google Play – kündigen Sie es in Google Play.</li>
 </ul>
@@ -568,7 +573,7 @@
 </section>
 <section id="s23" aria-labelledby="h-s23">
 <h2 id="h-s23"><a class="anchor" href="#s23" aria-hidden="true">#</a>23. Kinder und Mindestalter</h2>
-<p>LearnCode richtet sich an Personen, die mindestens 13 Jahre alt sind. Jüngere Personen dürfen die App nur mit Einwilligung eines Elternteils oder Erziehungsberechtigten nutzen, sofern das Recht ihres Landes dies verlangt. Die App fragt nicht nach dem Geburtsdatum und prüft das Alter nicht. Im kostenlosen Tarif unter Android fragt sie nur, ob Sie unter 18 sind – ausschließlich damit Minderjährigen (und Personen ohne Antwort) keine personalisierte Werbung angezeigt wird (Abschnitt 13). Wenn Sie Elternteil oder Erziehungsberechtigter sind und annehmen, dass ein Kind uns ohne die erforderliche Einwilligung Daten übermittelt hat, schreiben Sie an die Adresse aus Abschnitt 1 – wir löschen sie.</p>
+<p>LearnCode richtet sich an Personen, die mindestens 13 Jahre alt sind, und nicht an Kinder unter 13 Jahren. Wir erheben nicht wissentlich personenbezogene Daten solcher Kinder. Die App fragt nicht nach dem Geburtsdatum und prüft das Alter nicht. Im kostenlosen Tarif unter Android fragt sie nur, ob Sie unter 18 sind – ausschließlich damit Minderjährigen (und Personen ohne Antwort) keine personalisierte Werbung angezeigt wird (Abschnitt 13). Wenn Sie Elternteil oder Erziehungsberechtigter sind und annehmen, dass ein Kind unter 13 Jahren ein Konto angelegt hat, schreiben Sie an die Adresse aus Abschnitt 1 – wir löschen das Konto und seine Daten.</p>
 <p class="back"><a href="#toc">↑ Zurück zum Inhaltsverzeichnis</a></p>
 </section>
 <section id="s24" aria-labelledby="h-s24">

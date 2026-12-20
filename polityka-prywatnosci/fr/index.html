@@ -85,7 +85,7 @@
       <h1>Politique de confidentialité de l&#x27;application LearnCode</h1>
 <ul>
 <li><strong>Date d'entrée en vigueur :</strong> 12.12.2026</li>
-<li><strong>Dernière mise à jour :</strong> 16.12.2026</li>
+<li><strong>Dernière mise à jour :</strong> 20.12.2026</li>
 <li><strong>Champ d'application :</strong> l'application LearnCode (version 2.5.5 et ultérieures), en particulier la version Android distribuée sur Google Play, ainsi que les pages web de LearnCode (page d'accueil, page de retour après la connexion, page de suppression du compte et la présente politique).</li>
 </ul>
 <p>La présente politique de confidentialité explique quelles données personnelles nous traitons lorsque vous utilisez LearnCode – une application d'apprentissage de la programmation proposant des leçons, des quiz, des exercices de code et des fonctionnalités d'intelligence artificielle –, à quelles fins, sur quelle base juridique, à qui nous les communiquons, combien de temps nous les conservons et quels sont vos droits. Nous appliquons le règlement (UE) 2016/679 du Parlement européen et du Conseil (règlement général sur la protection des données, RGPD).</p>
@@ -111,7 +111,7 @@
 <li>Le code que vous exécutez est exécuté par le service externe OnlineCompiler.</li>
 <li>Les paiements sont gérés par Google Play : nous ne voyons pas les données de votre carte.</li>
 <li>Dans l'offre gratuite sur Android, des annonces Google AdMob peuvent être affichées.</li>
-<li>Vous pouvez supprimer votre compte dans l'application. Nous supprimons les données du compte au plus tard 30 jours après la demande.</li>
+<li>Vous pouvez supprimer votre compte dans l'application : nous le supprimons immédiatement avec ses données (exceptions et autres moyens : section 21).</li>
 <li>Nous ne vendons pas vos données personnelles.</li>
 </ul>
 <p class="back"><a href="#toc">↑ Retour à la table des matières</a></p>
@@ -244,7 +244,7 @@
 <section id="s5" aria-labelledby="h-s5">
 <h2 id="h-s5"><a class="anchor" href="#s5" aria-hidden="true">#</a>5. Compte et connexion</h2>
 <ul>
-<li><strong>Inscription par e-mail :</strong> le compte est créé par le service d'authentification Supabase Auth. Nous transmettons votre mot de passe à ce service lors de l'inscription et de la connexion ; l'application ne l'enregistre pas sur l'appareil. Supabase Auth envoie des e-mails pour confirmer votre adresse et réinitialiser votre mot de passe.</li>
+<li><strong>Inscription par e-mail :</strong> le compte est créé par le service d'authentification Supabase Auth. Nous transmettons votre mot de passe à ce service lors de l'inscription et de la connexion ; l'application ne l'enregistre pas sur l'appareil. Les e-mails de confirmation d'adresse et de réinitialisation du mot de passe sont envoyés par Supabase Auth via le service Resend (section 17).</li>
 <li><strong>Connexion avec Google, GitHub ou Discord :</strong> la connexion a lieu dans le navigateur, sur la page du fournisseur choisi (protégée par PKCE). Le fournisseur transmet à Supabase Auth les données de base du compte – généralement l'adresse e-mail et l'identifiant du compte chez le fournisseur et, selon le fournisseur, également le nom et l'adresse de la photo de profil. Nous ne recevons pas le mot de passe de votre compte chez le fournisseur. Après la connexion, la page de retour de LearnCode transmet à l'application un code de connexion à usage unique.</li>
 <li><strong>Comptes liés :</strong> dans l'application, vous pouvez associer plusieurs modes de connexion à un même compte.</li>
 <li><strong>Session :</strong> après la connexion, l'application conserve des jetons de session sur l'appareil. Sous Android, ils sont chiffrés à l'aide d'une clé conservée dans l'Android Keystore.</li>
@@ -333,7 +333,7 @@
 <ul>
 <li><strong>Rappels d'apprentissage :</strong> le rappel quotidien à l'heure choisie est programmé localement sur votre appareil ; il ne nécessite aucun envoi de données au serveur.</li>
 <li><strong>Notifications push (Android) :</strong> après votre connexion et l'activation des notifications, l'application enregistre l'appareil auprès de Firebase Cloud Messaging (Google) et stocke dans notre base de données le jeton de notification, un identifiant d'installation aléatoire, la plateforme, la langue et la version de l'application. Nous envoyons : les annonces de l'équipe, les avis de réponse à vos signalements, les notifications de nouveaux abonnés (au plus une toutes les 12 heures, regroupées dans un compteur), de succès débloqués avec récompense (au plus une par jour) et de récompenses de place au classement (une par période). Les notifications concernant les abonnés, les succès et le classement sont limitées à 3 par jour au total et ne contiennent que des chiffres, sans le nom d'autres utilisateurs.</li>
-<li><strong>Contrôle :</strong> vous pouvez désactiver les notifications d'abonnés ainsi que celles relatives aux récompenses et au classement dans les Paramètres, et l'ensemble des notifications dans les paramètres système d'Android. La déconnexion désinscrit l'appareil, et une demande de suppression du compte supprime immédiatement les enregistrements des appareils.</li>
+<li><strong>Contrôle :</strong> vous pouvez désactiver les notifications d'abonnés ainsi que celles relatives aux récompenses et au classement dans les Paramètres, et l'ensemble des notifications dans les paramètres système d'Android. La déconnexion désinscrit l'appareil, et la suppression du compte supprime immédiatement les enregistrements des appareils.</li>
 <li>Pour remettre les notifications, Google traite le jeton de l'appareil et le contenu de la notification ; Firebase peut également utiliser son propre identifiant d'installation.</li>
 </ul>
 <p class="back"><a href="#toc">↑ Retour à la table des matières</a></p>
@@ -398,7 +398,12 @@
 <tbody>
 <tr>
 <td data-label="Destinataire">Supabase, Inc.</td>
-<td data-label="Étendue et finalité">base de données, authentification (Supabase Auth), fonctions serveur (Edge Functions), envoi des e-mails d'authentification</td>
+<td data-label="Étendue et finalité">base de données, authentification (Supabase Auth, y compris la demande d'envoi des e-mails d'authentification), fonctions serveur (Edge Functions)</td>
+<td data-label="Rôle">sous-traitant</td>
+</tr>
+<tr>
+<td data-label="Destinataire">Resend, Inc.</td>
+<td data-label="Étendue et finalité">envoi des e-mails d'authentification (confirmation d'adresse, réinitialisation du mot de passe) : adresse e-mail du destinataire, contenu du message avec un lien ou un code à usage unique, données techniques de remise (section 5)</td>
 <td data-label="Rôle">sous-traitant</td>
 </tr>
 <tr>
@@ -453,7 +458,7 @@
 </section>
 <section id="s18" aria-labelledby="h-s18">
 <h2 id="h-s18"><a class="anchor" href="#s18" aria-hidden="true">#</a>18. Transferts de données hors de l'Espace économique européen</h2>
-<p>Certains fournisseurs (notamment OpenAI, Google, Cloudflare, GitHub, Discord et, selon la configuration, également Supabase et OnlineCompiler) traitent des données aux États-Unis ou dans d'autres pays situés hors de l'EEE. Dans ces cas, le transfert repose sur une décision d'adéquation de la Commission européenne (par ex. l'EU-US Data Privacy Framework – pour les entités certifiées) ou sur des clauses contractuelles types approuvées par la Commission européenne (art. 46, par. 2, point c), du RGPD). Vous pouvez demander des informations sur les garanties appliquées en écrivant à l'adresse indiquée à la section 1.</p>
+<p>Certains fournisseurs (notamment OpenAI, Google, Cloudflare, GitHub, Discord et, selon la configuration, également Supabase, Resend et OnlineCompiler) traitent des données aux États-Unis ou dans d'autres pays situés hors de l'EEE. Dans ces cas, le transfert repose sur une décision d'adéquation de la Commission européenne (par ex. l'EU-US Data Privacy Framework – pour les entités certifiées) ou sur des clauses contractuelles types approuvées par la Commission européenne (art. 46, par. 2, point c), du RGPD). Vous pouvez demander des informations sur les garanties appliquées en écrivant à l'adresse indiquée à la section 1.</p>
 <p class="back"><a href="#toc">↑ Retour à la table des matières</a></p>
 </section>
 <section id="s19" aria-labelledby="h-s19">
@@ -468,7 +473,7 @@
 <tbody>
 <tr>
 <td data-label="Données">Compte, profil, données d'apprentissage, gemmes, relations d'abonnement, réglages</td>
-<td data-label="Durée de conservation">jusqu'à la suppression du compte ; après une demande de suppression – au plus 30 jours (section 21)</td>
+<td data-label="Durée de conservation">jusqu'à la suppression du compte (nous le supprimons immédiatement après confirmation – section 21)</td>
 </tr>
 <tr>
 <td data-label="Données">Conversations avec l'AI Tutor, rapports de l'AI Progress Analyzer, quiz de l'AI Quiz Generator</td>
@@ -488,7 +493,7 @@
 </tr>
 <tr>
 <td data-label="Données">Enregistrements des appareils pour les notifications push</td>
-<td data-label="Durée de conservation">jusqu'à la déconnexion, une demande de suppression du compte ou l'invalidation du jeton</td>
+<td data-label="Durée de conservation">jusqu'à la déconnexion, la suppression du compte ou l'invalidation du jeton</td>
 </tr>
 <tr>
 <td data-label="Données">File d'attente et statuts de remise des notifications</td>
@@ -500,7 +505,7 @@
 </tr>
 <tr>
 <td data-label="Données">Entrées du journal d'activité de l'équipe concernant votre compte</td>
-<td data-label="Durée de conservation">jusqu'à la suppression du compte (au plus 30 jours après la demande)</td>
+<td data-label="Durée de conservation">jusqu'à la suppression du compte ; ensuite sans lien avec le compte – au plus 30 jours</td>
 </tr>
 <tr>
 <td data-label="Données">Données d'achat (jeton, produit, statut, dates)</td>
@@ -511,7 +516,7 @@
 <td data-label="Durée de conservation">jusqu'à l'écrasement de la sauvegarde</td>
 </tr>
 <tr>
-<td data-label="Données">Journaux techniques des fournisseurs d'infrastructure (par ex. adresses IP)</td>
+<td data-label="Données">Journaux techniques des fournisseurs d'infrastructure (par ex. adresses IP, journaux de remise des e-mails)</td>
 <td data-label="Durée de conservation">selon les règles des fournisseurs</td>
 </tr>
 <tr>
@@ -542,9 +547,9 @@
 <h2 id="h-s21"><a class="anchor" href="#s21" aria-hidden="true">#</a>21. Suppression du compte et des données</h2>
 <ul>
 <li><strong>Dans l'application :</strong> Profil → section « Compte » → « Supprimer le compte », puis confirmer.</li>
-<li><strong>Sans accès à l'application :</strong> utilisez la page <a href="https://dominik676767.github.io/LearnCode/usun-konto/">https://dominik676767.github.io/LearnCode/usun-konto/</a> ou écrivez à l'adresse e-mail indiquée à la section 1 depuis l'adresse associée à votre compte.</li>
-<li><strong>Immédiatement après la demande :</strong> le compte est bloqué (connexion et toutes les opérations), le profil est anonymisé et retiré du classement, et nous supprimons les enregistrements des appareils pour les notifications ainsi que les relations d'abonnement.</li>
-<li><strong>Au plus tard après 30 jours :</strong> le compte et les données qui y sont liées (profil, progression, résultats, gemmes, abonnements dans notre base de données, conversations avec l'IA, signalements, entrées du journal concernant le compte) sont définitivement supprimés par une tâche automatique exécutée chaque jour.</li>
+<li><strong>Sans accès à l'application :</strong> utilisez la page <a href="https://learncode.com.pl/usun-konto/">https://learncode.com.pl/usun-konto/</a> ou écrivez à l'adresse e-mail indiquée à la section 1 depuis l'adresse associée à votre compte. Une fois que nous aurons confirmé que le compte vous appartient, nous le supprimerons dans les meilleurs délais, au plus tard sous 30 jours.</li>
+<li><strong>Immédiatement après la confirmation :</strong> le compte et les données qui y sont liées (profil, progression, résultats, gemmes, relations d'abonnement, abonnements dans notre base de données, conversations avec l'IA, signalements et avis, enregistrements des appareils pour les notifications) sont définitivement supprimés, et les sessions sur tous les appareils cessent de fonctionner. Vous pouvez immédiatement utiliser l'adresse e-mail pour créer un nouveau compte. Un compte supprimé ne peut pas être restauré.</li>
+<li><strong>Au plus tard après 30 jours :</strong> les entrées du journal d'activité de l'équipe concernant le compte perdent immédiatement leur lien avec le compte, et une tâche automatique exécutée chaque jour les supprime au plus tard après 30 jours. Elles servent uniquement à la sécurité et à la traçabilité des actions de l'équipe.</li>
 <li><strong>Exceptions :</strong> les données d'achat et les journaux techniques des appels d'IA sont conservés sans lien avec le compte (section 19) ; des données peuvent subsister dans les sauvegardes jusqu'à leur écrasement ; les données traitées par Google (Google Play, AdMob, Firebase) et par OpenAI sont soumises aux règles de ces entités ; vous supprimez les données de l'appareil en désinstallant l'application.</li>
 <li><strong>Abonnement :</strong> la suppression du compte n'annule pas l'abonnement Google Play – annulez-le dans Google Play.</li>
 </ul>
@@ -568,7 +573,7 @@
 </section>
 <section id="s23" aria-labelledby="h-s23">
 <h2 id="h-s23"><a class="anchor" href="#s23" aria-hidden="true">#</a>23. Enfants et âge minimal</h2>
-<p>LearnCode est destiné aux personnes âgées d'au moins 13 ans. Les personnes plus jeunes ne peuvent utiliser l'application qu'avec le consentement d'un parent ou d'un représentant légal, si la loi de leur pays l'exige. L'application ne demande pas de date de naissance et ne vérifie pas l'âge. Dans l'offre gratuite sur Android, elle demande uniquement si vous avez moins de 18 ans – dans le seul but de ne jamais afficher d'annonces personnalisées aux mineurs (ni aux personnes qui ne répondent pas) (section 13). Si vous êtes parent ou représentant légal et pensez qu'un enfant nous a communiqué des données sans le consentement requis, écrivez à l'adresse indiquée à la section 1 : nous les supprimerons.</p>
+<p>LearnCode est destiné aux personnes âgées d'au moins 13 ans et ne s'adresse pas aux enfants de moins de 13 ans. Nous ne collectons pas sciemment de données personnelles concernant ces enfants. L'application ne demande pas de date de naissance et ne vérifie pas l'âge. Dans l'offre gratuite sur Android, elle demande uniquement si vous avez moins de 18 ans – dans le seul but de ne jamais afficher d'annonces personnalisées aux mineurs (ni aux personnes qui ne répondent pas) (section 13). Si vous êtes parent ou représentant légal et pensez qu'un enfant de moins de 13 ans a créé un compte, écrivez à l'adresse indiquée à la section 1 : nous supprimerons le compte et ses données.</p>
 <p class="back"><a href="#toc">↑ Retour à la table des matières</a></p>
 </section>
 <section id="s24" aria-labelledby="h-s24">

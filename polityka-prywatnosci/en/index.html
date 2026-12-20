@@ -85,7 +85,7 @@
       <h1>LearnCode Privacy Policy</h1>
 <ul>
 <li><strong>Effective date:</strong> 12.12.2026</li>
-<li><strong>Last updated:</strong> 16.12.2026</li>
+<li><strong>Last updated:</strong> 20.12.2026</li>
 <li><strong>Applies to:</strong> the LearnCode application (version 2.5.5 and later), in particular the Android version distributed on Google Play, and the LearnCode web pages (the home page, the sign-in return page, the account deletion page and this privacy policy).</li>
 </ul>
 <p>This privacy policy explains what personal data we process when you use LearnCode – an app for learning to program with lessons, quizzes, coding tasks and artificial intelligence features – for what purposes, on what legal basis, to whom we disclose it, how long we keep it and what rights you have. We apply Regulation (EU) 2016/679 of the European Parliament and of the Council (General Data Protection Regulation, GDPR).</p>
@@ -111,7 +111,7 @@
 <li>Code that you run is executed by the external OnlineCompiler service.</li>
 <li>Payments are handled by Google Play – we do not see your card details.</li>
 <li>In the free plan on Android, Google AdMob ads may be shown.</li>
-<li>You can delete your account in the app. We delete your account data no later than 30 days after the request.</li>
+<li>You can delete your account in the app – we delete it immediately together with its data (exceptions and other ways: section 21).</li>
 <li>We do not sell your personal data.</li>
 </ul>
 <p class="back"><a href="#toc">↑ Back to table of contents</a></p>
@@ -244,7 +244,7 @@
 <section id="s5" aria-labelledby="h-s5">
 <h2 id="h-s5"><a class="anchor" href="#s5" aria-hidden="true">#</a>5. Account and sign-in</h2>
 <ul>
-<li><strong>Registration with e-mail:</strong> the account is created by the Supabase Auth authentication service. We pass your password to this service during registration and sign-in; the app does not store it on the device. Supabase Auth sends e-mails to confirm your address and to reset your password.</li>
+<li><strong>Registration with e-mail:</strong> the account is created by the Supabase Auth authentication service. We pass your password to this service during registration and sign-in; the app does not store it on the device. E-mails to confirm your address and to reset your password are sent by Supabase Auth through the Resend service (section 17).</li>
 <li><strong>Sign-in with Google, GitHub or Discord:</strong> sign-in takes place in the browser on the selected provider's page (protected with PKCE). The provider passes basic account data to Supabase Auth – usually the e-mail address and the account identifier with the provider and, depending on the provider, also the name and profile picture address. We do not receive your password for the provider account. After sign-in, the LearnCode return page passes a one-time sign-in code to the app.</li>
 <li><strong>Linked accounts:</strong> in the app you can link several sign-in methods to one account.</li>
 <li><strong>Session:</strong> after sign-in the app stores session tokens on the device. On Android they are encrypted with a key kept in the Android Keystore.</li>
@@ -333,7 +333,7 @@
 <ul>
 <li><strong>Learning reminders:</strong> the daily reminder at the time you choose is scheduled locally on your device; it does not require sending data to the server.</li>
 <li><strong>Push notifications (Android):</strong> after you sign in and enable notifications, the app registers the device with Firebase Cloud Messaging (Google) and stores in our database the notification token, a random installation identifier, the platform, language and app version. We send: announcements from the team, information about replies to your reports, notifications about new followers (at most one every 12 hours, combined into a counter), about unlocked achievements with a reward (at most one per day) and about leaderboard place rewards (one per period). There are at most 3 notifications about followers, achievements and the leaderboard per day in total, and their content contains only numbers – without the names of other users.</li>
-<li><strong>Control:</strong> you can turn off notifications about followers and about rewards and the leaderboard in Settings, and all notifications in the Android system settings. Signing out unregisters the device, and a request to delete your account immediately removes device registrations.</li>
+<li><strong>Control:</strong> you can turn off notifications about followers and about rewards and the leaderboard in Settings, and all notifications in the Android system settings. Signing out unregisters the device, and deleting your account immediately removes device registrations.</li>
 <li>To deliver notifications, Google processes the device token and the notification content; Firebase may also use its own installation identifier.</li>
 </ul>
 <p class="back"><a href="#toc">↑ Back to table of contents</a></p>
@@ -398,7 +398,12 @@
 <tbody>
 <tr>
 <td data-label="Recipient">Supabase, Inc.</td>
-<td data-label="Scope and purpose">database, authentication (Supabase Auth), server functions (Edge Functions), sending authentication e-mails</td>
+<td data-label="Scope and purpose">database, authentication (Supabase Auth, including requesting the sending of authentication e-mails), server functions (Edge Functions)</td>
+<td data-label="Role">processor</td>
+</tr>
+<tr>
+<td data-label="Recipient">Resend, Inc.</td>
+<td data-label="Scope and purpose">sending authentication e-mails (address confirmation, password reset): the recipient's e-mail address, message content with a one-time link or code, technical delivery data (section 5)</td>
 <td data-label="Role">processor</td>
 </tr>
 <tr>
@@ -453,7 +458,7 @@
 </section>
 <section id="s18" aria-labelledby="h-s18">
 <h2 id="h-s18"><a class="anchor" href="#s18" aria-hidden="true">#</a>18. Transfers of data outside the European Economic Area</h2>
-<p>Some providers (including OpenAI, Google, Cloudflare, GitHub, Discord and, depending on the configuration, also Supabase and OnlineCompiler) process data in the United States or other countries outside the EEA. In such cases the transfer is based on a decision of the European Commission finding an adequate level of protection (e.g. the EU-US Data Privacy Framework – for certified entities) or on standard contractual clauses approved by the European Commission (Art. 46(2)(c) GDPR). You can ask for information about the safeguards applied by writing to the address in section 1.</p>
+<p>Some providers (including OpenAI, Google, Cloudflare, GitHub, Discord and, depending on the configuration, also Supabase, Resend and OnlineCompiler) process data in the United States or other countries outside the EEA. In such cases the transfer is based on a decision of the European Commission finding an adequate level of protection (e.g. the EU-US Data Privacy Framework – for certified entities) or on standard contractual clauses approved by the European Commission (Art. 46(2)(c) GDPR). You can ask for information about the safeguards applied by writing to the address in section 1.</p>
 <p class="back"><a href="#toc">↑ Back to table of contents</a></p>
 </section>
 <section id="s19" aria-labelledby="h-s19">
@@ -468,7 +473,7 @@
 <tbody>
 <tr>
 <td data-label="Data">Account, profile, learning data, gems, follow relationships, settings</td>
-<td data-label="Retention period">until the account is deleted; after a deletion request – no later than 30 days (section 21)</td>
+<td data-label="Retention period">until the account is deleted (we delete it immediately after confirmation – section 21)</td>
 </tr>
 <tr>
 <td data-label="Data">AI Tutor conversations, AI Progress Analyzer reports, AI Quiz Generator quizzes</td>
@@ -488,7 +493,7 @@
 </tr>
 <tr>
 <td data-label="Data">Device registrations for push notifications</td>
-<td data-label="Retention period">until sign-out, an account deletion request or invalidation of the token</td>
+<td data-label="Retention period">until sign-out, deletion of the account or invalidation of the token</td>
 </tr>
 <tr>
 <td data-label="Data">Notification queue and delivery statuses</td>
@@ -500,7 +505,7 @@
 </tr>
 <tr>
 <td data-label="Data">Entries in the team activity log concerning your account</td>
-<td data-label="Retention period">until the account is deleted (no later than 30 days after the request)</td>
+<td data-label="Retention period">until the account is deleted; then without a link to the account – no later than 30 days</td>
 </tr>
 <tr>
 <td data-label="Data">Purchase data (token, product, status, dates)</td>
@@ -511,7 +516,7 @@
 <td data-label="Retention period">until the backup is overwritten</td>
 </tr>
 <tr>
-<td data-label="Data">Technical logs of infrastructure providers (e.g. IP addresses)</td>
+<td data-label="Data">Technical logs of infrastructure providers (e.g. IP addresses, e-mail delivery logs)</td>
 <td data-label="Retention period">according to the providers' rules</td>
 </tr>
 <tr>
@@ -542,9 +547,9 @@
 <h2 id="h-s21"><a class="anchor" href="#s21" aria-hidden="true">#</a>21. Deleting your account and data</h2>
 <ul>
 <li><strong>In the app:</strong> Profile → "Account" section → "Delete account" and confirm.</li>
-<li><strong>Without access to the app:</strong> use the page <a href="https://dominik676767.github.io/LearnCode/usun-konto/">https://dominik676767.github.io/LearnCode/usun-konto/</a> or write to the e-mail address in section 1 from the address assigned to your account.</li>
-<li><strong>Immediately after the request:</strong> the account is blocked (sign-in and all operations), the profile is anonymised and removed from the leaderboard, and we delete device registrations for notifications and follow relationships.</li>
-<li><strong>No later than after 30 days:</strong> the account and the data associated with it (profile, progress, results, gems, subscriptions in our database, AI conversations, reports, log entries concerning the account) are permanently deleted by an automatic task that runs every day.</li>
+<li><strong>Without access to the app:</strong> use the page <a href="https://learncode.com.pl/usun-konto/">https://learncode.com.pl/usun-konto/</a> or write to the e-mail address in section 1 from the address assigned to your account. Once we have confirmed that the account is yours, we will delete it without undue delay, within 30 days at the latest.</li>
+<li><strong>Immediately after confirmation:</strong> the account and the data associated with it (profile, progress, results, gems, follow relationships, subscriptions in our database, AI conversations, reports and feedback, device registrations for notifications) are permanently deleted, and sessions on all devices stop working. You can use the e-mail address to create a new account straight away. A deleted account cannot be restored.</li>
+<li><strong>No later than after 30 days:</strong> entries in the team activity log concerning the account lose their link to the account immediately, and an automatic task that runs every day deletes them no later than after 30 days. They are used only for security and to keep the team's actions accountable.</li>
 <li><strong>Exceptions:</strong> purchase data and technical AI call records remain without a link to the account (section 19); data may remain in backups until they are overwritten; data processed by Google (Google Play, AdMob, Firebase) and OpenAI is subject to the rules of those entities; you delete data on the device by uninstalling the app.</li>
 <li><strong>Subscription:</strong> deleting your account does not cancel a Google Play subscription – cancel it in Google Play.</li>
 </ul>
@@ -568,7 +573,7 @@
 </section>
 <section id="s23" aria-labelledby="h-s23">
 <h2 id="h-s23"><a class="anchor" href="#s23" aria-hidden="true">#</a>23. Children and minimum age</h2>
-<p>LearnCode is intended for people who are at least 13 years old. Younger people may use the app only with the consent of a parent or legal guardian, if the law of their country requires it. The app does not ask for a date of birth and does not verify age. In the free plan on Android it only asks whether you are under 18 – solely so that minors (and people who do not answer) are never shown personalised ads (section 13). If you are a parent or guardian and believe that a child has provided us with data without the required consent, write to the address in section 1 – we will delete it.</p>
+<p>LearnCode is intended for people who are at least 13 years old and is not directed at children under 13. We do not knowingly collect personal data from such children. The app does not ask for a date of birth and does not verify age. In the free plan on Android it only asks whether you are under 18 – solely so that minors (and people who do not answer) are never shown personalised ads (section 13). If you are a parent or guardian and believe that a child under 13 has created an account, write to the address in section 1 – we will delete the account and its data.</p>
 <p class="back"><a href="#toc">↑ Back to table of contents</a></p>
 </section>
 <section id="s24" aria-labelledby="h-s24">

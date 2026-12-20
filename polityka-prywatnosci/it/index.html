@@ -85,7 +85,7 @@
       <h1>Informativa sulla privacy dell&#x27;app LearnCode</h1>
 <ul>
 <li><strong>Data di entrata in vigore:</strong> 12.12.2026</li>
-<li><strong>Ultimo aggiornamento:</strong> 16.12.2026</li>
+<li><strong>Ultimo aggiornamento:</strong> 20.12.2026</li>
 <li><strong>Ambito:</strong> l'app LearnCode (versione 2.5.5 e successive), in particolare la versione Android distribuita su Google Play, e le pagine web di LearnCode (pagina iniziale, pagina di ritorno dopo l'accesso, pagina di eliminazione dell'account e la presente informativa).</li>
 </ul>
 <p>Questa informativa spiega quali dati personali trattiamo quando usi LearnCode – un'app per imparare a programmare con lezioni, quiz, esercizi di codice e funzioni di intelligenza artificiale –, per quali finalità, su quale base giuridica, a chi li comunichiamo, per quanto tempo li conserviamo e quali diritti hai. Applichiamo il Regolamento (UE) 2016/679 del Parlamento europeo e del Consiglio (Regolamento generale sulla protezione dei dati, GDPR).</p>
@@ -111,7 +111,7 @@
 <li>Il codice che esegui viene eseguito dal servizio esterno OnlineCompiler.</li>
 <li>I pagamenti sono gestiti da Google Play: non vediamo i dati della tua carta.</li>
 <li>Nel piano gratuito su Android possono essere mostrati annunci di Google AdMob.</li>
-<li>Puoi eliminare l'account nell'app. Eliminiamo i dati dell'account al più tardi 30 giorni dopo la richiesta.</li>
+<li>Puoi eliminare l'account nell'app: lo eliminiamo subito insieme ai dati (eccezioni e altri modi: sezione 21).</li>
 <li>Non vendiamo i tuoi dati personali.</li>
 </ul>
 <p class="back"><a href="#toc">↑ Torna all&#x27;indice</a></p>
@@ -244,7 +244,7 @@
 <section id="s5" aria-labelledby="h-s5">
 <h2 id="h-s5"><a class="anchor" href="#s5" aria-hidden="true">#</a>5. Account e accesso</h2>
 <ul>
-<li><strong>Registrazione con e-mail:</strong> l'account viene creato dal servizio di autenticazione Supabase Auth. Trasmettiamo la tua password a questo servizio durante la registrazione e l'accesso; l'app non la salva sul dispositivo. Supabase Auth invia e-mail per confermare l'indirizzo e per reimpostare la password.</li>
+<li><strong>Registrazione con e-mail:</strong> l'account viene creato dal servizio di autenticazione Supabase Auth. Trasmettiamo la tua password a questo servizio durante la registrazione e l'accesso; l'app non la salva sul dispositivo. Le e-mail per confermare l'indirizzo e per reimpostare la password vengono inviate da Supabase Auth tramite il servizio Resend (sezione 17).</li>
 <li><strong>Accesso con Google, GitHub o Discord:</strong> l'accesso avviene nel browser sulla pagina del fornitore scelto (con protezione PKCE). Il fornitore trasmette a Supabase Auth i dati di base dell'account – di solito l'indirizzo e-mail e l'identificativo dell'account presso il fornitore e, a seconda del fornitore, anche il nome e l'indirizzo dell'immagine del profilo. Non riceviamo la password del tuo account presso il fornitore. Dopo l'accesso, la pagina di ritorno di LearnCode trasmette all'app un codice di accesso monouso.</li>
 <li><strong>Account collegati:</strong> nell'app puoi collegare più metodi di accesso a un unico account.</li>
 <li><strong>Sessione:</strong> dopo l'accesso l'app conserva i token di sessione sul dispositivo. Su Android sono cifrati con una chiave conservata nell'Android Keystore.</li>
@@ -333,7 +333,7 @@
 <ul>
 <li><strong>Promemoria di studio:</strong> il promemoria giornaliero all'ora scelta è programmato localmente sul tuo dispositivo; non richiede l'invio di dati al server.</li>
 <li><strong>Notifiche push (Android):</strong> dopo l'accesso e l'attivazione delle notifiche, l'app registra il dispositivo presso Firebase Cloud Messaging (Google) e salva nel nostro database il token delle notifiche, un identificativo casuale dell'installazione, la piattaforma, la lingua e la versione dell'app. Inviamo: annunci del team, avvisi di risposte alle tue segnalazioni, notifiche sui nuovi follower (al massimo una ogni 12 ore, raggruppate in un contatore), sugli obiettivi sbloccati con ricompensa (al massimo una al giorno) e sulle ricompense per la posizione in classifica (una per periodo). Le notifiche su follower, obiettivi e classifica sono in totale al massimo 3 al giorno e contengono solo numeri, senza i nomi di altri utenti.</li>
-<li><strong>Controllo:</strong> puoi disattivare le notifiche sui follower e su ricompense e classifica nelle Impostazioni e tutte le notifiche nelle impostazioni di sistema di Android. La disconnessione annulla la registrazione del dispositivo e la richiesta di eliminazione dell'account rimuove immediatamente le registrazioni dei dispositivi.</li>
+<li><strong>Controllo:</strong> puoi disattivare le notifiche sui follower e su ricompense e classifica nelle Impostazioni e tutte le notifiche nelle impostazioni di sistema di Android. La disconnessione annulla la registrazione del dispositivo e l'eliminazione dell'account rimuove immediatamente le registrazioni dei dispositivi.</li>
 <li>Per recapitare le notifiche, Google tratta il token del dispositivo e il contenuto della notifica; Firebase può utilizzare anche un proprio identificativo di installazione.</li>
 </ul>
 <p class="back"><a href="#toc">↑ Torna all&#x27;indice</a></p>
@@ -398,7 +398,12 @@
 <tbody>
 <tr>
 <td data-label="Destinatario">Supabase, Inc.</td>
-<td data-label="Ambito e finalità">database, autenticazione (Supabase Auth), funzioni server (Edge Functions), invio delle e-mail di autenticazione</td>
+<td data-label="Ambito e finalità">database, autenticazione (Supabase Auth, compresa la richiesta di invio delle e-mail di autenticazione), funzioni server (Edge Functions)</td>
+<td data-label="Ruolo">responsabile del trattamento</td>
+</tr>
+<tr>
+<td data-label="Destinatario">Resend, Inc.</td>
+<td data-label="Ambito e finalità">invio delle e-mail di autenticazione (conferma dell'indirizzo, reimpostazione della password): indirizzo e-mail del destinatario, contenuto del messaggio con un link o un codice monouso, dati tecnici di consegna (sezione 5)</td>
 <td data-label="Ruolo">responsabile del trattamento</td>
 </tr>
 <tr>
@@ -453,7 +458,7 @@
 </section>
 <section id="s18" aria-labelledby="h-s18">
 <h2 id="h-s18"><a class="anchor" href="#s18" aria-hidden="true">#</a>18. Trasferimento dei dati al di fuori dello Spazio economico europeo</h2>
-<p>Alcuni fornitori (tra cui OpenAI, Google, Cloudflare, GitHub, Discord e, a seconda della configurazione, anche Supabase e OnlineCompiler) trattano i dati negli Stati Uniti o in altri paesi al di fuori del SEE. In tali casi il trasferimento si basa su una decisione di adeguatezza della Commissione europea (ad es. l'EU-US Data Privacy Framework – per i soggetti certificati) oppure sulle clausole contrattuali tipo approvate dalla Commissione europea (art. 46, par. 2, lett. c), GDPR). Puoi chiedere informazioni sulle garanzie applicate scrivendo all'indirizzo indicato nella sezione 1.</p>
+<p>Alcuni fornitori (tra cui OpenAI, Google, Cloudflare, GitHub, Discord e, a seconda della configurazione, anche Supabase, Resend e OnlineCompiler) trattano i dati negli Stati Uniti o in altri paesi al di fuori del SEE. In tali casi il trasferimento si basa su una decisione di adeguatezza della Commissione europea (ad es. l'EU-US Data Privacy Framework – per i soggetti certificati) oppure sulle clausole contrattuali tipo approvate dalla Commissione europea (art. 46, par. 2, lett. c), GDPR). Puoi chiedere informazioni sulle garanzie applicate scrivendo all'indirizzo indicato nella sezione 1.</p>
 <p class="back"><a href="#toc">↑ Torna all&#x27;indice</a></p>
 </section>
 <section id="s19" aria-labelledby="h-s19">
@@ -468,7 +473,7 @@
 <tbody>
 <tr>
 <td data-label="Dati">Account, profilo, dati di apprendimento, gemme, relazioni di follow, impostazioni</td>
-<td data-label="Periodo di conservazione">fino all'eliminazione dell'account; dopo la richiesta di eliminazione – al massimo 30 giorni (sezione 21)</td>
+<td data-label="Periodo di conservazione">fino all'eliminazione dell'account (lo eliminiamo subito dopo la conferma – sezione 21)</td>
 </tr>
 <tr>
 <td data-label="Dati">Conversazioni con l'AI Tutor, report dell'AI Progress Analyzer, quiz dell'AI Quiz Generator</td>
@@ -488,7 +493,7 @@
 </tr>
 <tr>
 <td data-label="Dati">Registrazioni dei dispositivi per le notifiche push</td>
-<td data-label="Periodo di conservazione">fino alla disconnessione, alla richiesta di eliminazione dell'account o all'invalidazione del token</td>
+<td data-label="Periodo di conservazione">fino alla disconnessione, all'eliminazione dell'account o all'invalidazione del token</td>
 </tr>
 <tr>
 <td data-label="Dati">Coda e stati di consegna delle notifiche</td>
@@ -500,7 +505,7 @@
 </tr>
 <tr>
 <td data-label="Dati">Voci del registro delle attività del team relative al tuo account</td>
-<td data-label="Periodo di conservazione">fino all'eliminazione dell'account (al massimo 30 giorni dalla richiesta)</td>
+<td data-label="Periodo di conservazione">fino all'eliminazione dell'account; poi senza collegamento all'account – al massimo 30 giorni</td>
 </tr>
 <tr>
 <td data-label="Dati">Dati degli acquisti (token, prodotto, stato, date)</td>
@@ -511,7 +516,7 @@
 <td data-label="Periodo di conservazione">fino alla sovrascrittura della copia</td>
 </tr>
 <tr>
-<td data-label="Dati">Log tecnici dei fornitori di infrastruttura (ad es. indirizzi IP)</td>
+<td data-label="Dati">Log tecnici dei fornitori di infrastruttura (ad es. indirizzi IP, log di consegna delle e-mail)</td>
 <td data-label="Periodo di conservazione">secondo le regole dei fornitori</td>
 </tr>
 <tr>
@@ -542,9 +547,9 @@
 <h2 id="h-s21"><a class="anchor" href="#s21" aria-hidden="true">#</a>21. Eliminazione dell'account e dei dati</h2>
 <ul>
 <li><strong>Nell'app:</strong> Profilo → sezione «Account» → «Elimina account» e conferma.</li>
-<li><strong>Senza accesso all'app:</strong> usa la pagina <a href="https://dominik676767.github.io/LearnCode/usun-konto/">https://dominik676767.github.io/LearnCode/usun-konto/</a> oppure scrivi all'indirizzo e-mail indicato nella sezione 1 dall'indirizzo associato all'account.</li>
-<li><strong>Subito dopo la richiesta:</strong> l'account viene bloccato (accesso e tutte le operazioni), il profilo viene reso anonimo e rimosso dalla classifica, ed eliminiamo le registrazioni dei dispositivi per le notifiche e le relazioni di follow.</li>
-<li><strong>Al più tardi dopo 30 giorni:</strong> l'account e i dati ad esso collegati (profilo, progressi, risultati, gemme, abbonamenti nel nostro database, conversazioni con l'IA, segnalazioni, voci del registro relative all'account) vengono eliminati definitivamente da un'attività automatica eseguita ogni giorno.</li>
+<li><strong>Senza accesso all'app:</strong> usa la pagina <a href="https://learncode.com.pl/usun-konto/">https://learncode.com.pl/usun-konto/</a> oppure scrivi all'indirizzo e-mail indicato nella sezione 1 dall'indirizzo associato all'account. Dopo aver verificato che l'account è tuo, lo elimineremo senza ingiustificato ritardo, al più tardi entro 30 giorni.</li>
+<li><strong>Subito dopo la conferma:</strong> l'account e i dati ad esso collegati (profilo, progressi, risultati, gemme, relazioni di follow, abbonamenti nel nostro database, conversazioni con l'IA, segnalazioni e feedback, registrazioni dei dispositivi per le notifiche) vengono eliminati definitivamente e le sessioni su tutti i dispositivi smettono di funzionare. Puoi usare subito l'indirizzo e-mail per creare un nuovo account. Un account eliminato non può essere ripristinato.</li>
+<li><strong>Al più tardi dopo 30 giorni:</strong> le voci del registro delle attività del team relative all'account perdono subito il collegamento con l'account e un'attività automatica eseguita ogni giorno le elimina al più tardi dopo 30 giorni. Servono solo alla sicurezza e alla tracciabilità delle azioni del team.</li>
 <li><strong>Eccezioni:</strong> i dati degli acquisti e i registri tecnici delle chiamate di IA restano senza collegamento all'account (sezione 19); i dati possono rimanere nelle copie di backup fino alla loro sovrascrittura; i dati trattati da Google (Google Play, AdMob, Firebase) e da OpenAI sono soggetti alle regole di tali soggetti; i dati sul dispositivo si eliminano disinstallando l'app.</li>
 <li><strong>Abbonamento:</strong> l'eliminazione dell'account non annulla l'abbonamento su Google Play: annullalo su Google Play.</li>
 </ul>
@@ -568,7 +573,7 @@
 </section>
 <section id="s23" aria-labelledby="h-s23">
 <h2 id="h-s23"><a class="anchor" href="#s23" aria-hidden="true">#</a>23. Minori ed età minima</h2>
-<p>LearnCode è destinato a persone che hanno compiuto almeno 13 anni. Le persone più giovani possono usare l'app solo con il consenso di un genitore o di chi esercita la responsabilità genitoriale, se la legge del loro paese lo richiede. L'app non chiede la data di nascita e non verifica l'età. Nel piano gratuito su Android chiede solo se hai meno di 18 anni – esclusivamente per non mostrare mai annunci personalizzati ai minori (né a chi non risponde) (sezione 13). Se sei un genitore o un tutore e ritieni che un minore ci abbia fornito dati senza il consenso richiesto, scrivi all'indirizzo indicato nella sezione 1: li elimineremo.</p>
+<p>LearnCode è destinato a persone che hanno compiuto almeno 13 anni e non è rivolto a bambini sotto i 13 anni. Non raccogliamo consapevolmente dati personali di tali bambini. L'app non chiede la data di nascita e non verifica l'età. Nel piano gratuito su Android chiede solo se hai meno di 18 anni – esclusivamente per non mostrare mai annunci personalizzati ai minori (né a chi non risponde) (sezione 13). Se sei un genitore o un tutore e ritieni che un bambino sotto i 13 anni abbia creato un account, scrivi all'indirizzo indicato nella sezione 1: elimineremo l'account e i relativi dati.</p>
 <p class="back"><a href="#toc">↑ Torna all&#x27;indice</a></p>
 </section>
 <section id="s24" aria-labelledby="h-s24">
